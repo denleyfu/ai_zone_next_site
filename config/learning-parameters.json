@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "ai_zone_next",
+    "name_cn": "持续精进",
+    "positioning": "用 20% 的时间掌握一个专业 80% 的对话与协作能力：能和专家无障碍沟通，并用专业知识带领专业人员协作",
+    "time_budget_minutes_per_day": 20,
+    "daily_breakdown_minutes": {
+      "read_serendipity": 5,
+      "respond_and_discuss": 5,
+      "graph_capture": 2,
+      "frontier_or_review": 8
+    }
+  },
+  "seed_domains": ["ai-frontend", "med-crm"],
+  "breadth_domain": "general",
+  "knowledge_structure": "通识底座(general，广度) + 多个深度轴(ai-frontend、med-crm，后续可生长)",
+  "breadth": {
+    "domain": "general",
+    "daily_serendipity_required": true,
+    "default_layer": "periphery",
+    "default_target_mastery": 1,
+    "new_dimension_repeat_threshold": 3,
+    "note": "泛知识负责广度与连接，防信息茧房；不纳入 20/80 达标考核，不进入 frontier 推荐。最终目标：随着 liberal arts 通识底座增厚，部分内容（反复出现达阈值或被用户选中深耕）晋升为新的深度轴。"
+  },
+  "layers": {
+    "core": {
+      "share_of_nodes": 0.2,
+      "target_mastery": 3,
+      "pillar_target_mastery": 4,
+      "time_share": 0.6
+    },
+    "support": {
+      "share_of_nodes": 0.3,
+      "target_mastery": 2,
+      "pillar_target_mastery": 2,
+      "time_share": 0.25
+    },
+    "periphery": {
+      "share_of_nodes": 0.5,
+      "target_mastery": 1,
+      "pillar_target_mastery": 1,
+      "time_share": 0.15
+    }
+  },
+  "mastery_scale": {
+    "0": "未知",
+    "1": "认知：知道是什么、解决什么问题、何时用到",
+    "2": "理解：能讲清机制、能提内行问题",
+    "3": "判断：能识别误用、评估专家说法、参与取舍",
+    "4": "引领：能定标准、组织协作、发现方向性风险"
+  },
+  "scoring": {
+    "weights": {
+      "mechanism": 0.40,
+      "transfer": 0.35,
+      "boundary": 0.25
+    },
+    "pass_total": 0.80,
+    "pass_mechanism_min": 0.50,
+    "score_values": [0, 0.5, 1]
+  },
+  "review": {
+    "intervals_days": [1, 3, 7, 14, 30, 60, 120],
+    "fail_reset_days": 1
+  },
+  "cadence": {
+    "daily_depth": {
+      "time": "12:30",
+      "minutes": [5, 8],
+      "target_sessions": 1,
+      "prompt": "prompts/05-daily-depth.md",
+      "command": "python3 scripts/azn.py agenda",
+      "note": "广度在早 08:30，深度在午 12:30；每天只推 1 件事，完成即打卡。"
+    },
+    "weekly_review": {
+      "time": "周日 20:30",
+      "minutes": 10,
+      "prompt": "prompts/06-weekly-review.md",
+      "command": "python3 scripts/azn.py weekly",
+      "output": "review/weekly-YYYY-MM-DD.md"
+    },
+    "monthly_review": {
+      "time": "每月 1 日 20:30（复盘上月）",
+      "minutes": 20,
+      "prompt": "prompts/07-monthly-review.md",
+      "command": "python3 scripts/azn.py monthly",
+      "output": "review/monthly-YYYY-MM.md"
+    }
+  },
+  "coaching": {
+    "owner": "AI（主动推送议程、记分打卡、按断档降级）",
+    "miss_rules": [
+      {"gap_days": 1, "action": "次日只给最小动作：复习 1 题（约 2 分钟）"},
+      {"gap_days": 2, "action": "降级为 2 分钟版：读 1 段精讲或复习 1 题，不新增节点"},
+      {"gap_days": 7, "action": "发起 10 分钟复盘访谈：没兴趣/太难/没时间；据此调 layer、拆前置或暂停该轴"},
+      {"gap_days": 14, "action": "建议冻结该深度轴（不上 agenda），火力集中到另一轴"}
+    ],
+    "tone": "只降门槛，不制造羞耻；每次推送只给 1 个动作、1 个理由、1 个收尾命令；不追问第二次。"
+  },
+  "serendipity": {
+    "per_day": 1,
+    "mix": {
+      "far_general": 0.60,
+      "intersection": 0.20,
+      "domain_backstage": 0.20
+    },
+    "daily_broad_required": true,
+    "broad_note": "每天至少 1 篇泛知识启发，约 60% 完全跨域；不要求与工作相关，防止信息茧房。最近 3 篇若偏技术/医学，下一篇应优先抽自然科学/历史/艺术/哲学桶。",
+    "repeat_window_days": 60,
+    "length_chars": [900, 1400],
+    "source_min": 2
+  },
+  "content_rules": {
+    "core_concepts_per_lesson": 1,
+    "support_concepts_max": 3,
+    "min_sources_per_lesson": 2,
+    "lesson_reading_minutes": [15, 20]
+  },
+  "expert_dialogue": {
+    "cadence": "每 1-2 周一次，20-30 分钟",
+    "rubric_dimensions": ["术语准确", "机制理解", "证据意识", "边界判断", "提问质量", "协作决策"],
+    "rubric_scale": [0, 4]
+  }
+}

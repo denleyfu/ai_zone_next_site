@@ -1,0 +1,1602 @@
+{
+  "schema_version": "1.0",
+  "project": "ai_zone_next",
+  "updated": "2026-12-25",
+  "nodes": [
+    {
+      "id": "general",
+      "name": "通识与跨学科",
+      "en": "General Knowledge & Cross-Disciplinary",
+      "aliases": [
+        "通识底座",
+        "泛知识"
+      ],
+      "type": "domain",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "广度底座：每天一篇泛知识启发文章的落脚点，为知识图谱提供跨域连接与意外养分，防止信息茧房。",
+      "why": "广度决定能连接多少东西；没有泛知识，深度轴只能原地打转。",
+      "key_questions": [
+        "这个领域里有哪些反直觉但被证据支持的机制？",
+        "它可能和我的深度轴产生什么真实连接（而不是硬凹的类比）？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "gen.nature",
+      "name": "自然科学",
+      "en": "Natural Sciences",
+      "type": "branch",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "物理、化学、生物、地球与宇宙：理解世界的底层机制与演化逻辑。",
+      "key_questions": [
+        "有哪些反直觉但被证据反复支持的机制？",
+        "这些模型在什么尺度、什么条件下失效？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "gen.history",
+      "name": "历史与文明",
+      "en": "History & Civilization",
+      "type": "branch",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "从长时段看制度、技术、观念如何兴衰、传播与变形。",
+      "key_questions": [
+        "某个今天看似必然的安排，历史上是如何偶然形成的？",
+        "相似的历史情境里，哪些条件变了，哪些人性没变？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "gen.mind",
+      "name": "心理、认知与哲学",
+      "en": "Mind, Cognition & Philosophy",
+      "type": "branch",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "人如何感知、记忆、判断、决策；关于知识、心智与实在的哲学问题。",
+      "key_questions": [
+        "人做判断时有哪些系统性的偏差与限制？",
+        "我们如何知道我们知道？知识的边界在哪里？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "gen.society",
+      "name": "经济、组织与社会",
+      "en": "Economy, Organizations & Society",
+      "type": "branch",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "激励、制度、市场、组织行为与社会变迁如何塑造人的协作。",
+      "key_questions": [
+        "这个现象背后的人与组织的激励结构是什么？",
+        "谁承担成本、谁获得收益？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "gen.art",
+      "name": "艺术、设计与美学",
+      "en": "Art, Design & Aesthetics",
+      "type": "branch",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "形式、审美、叙事与设计如何影响感受、注意力与意义。",
+      "key_questions": [
+        "为什么某些形式让人感到舒适、可信或被冒犯？",
+        "好的设计是在解决什么问题、牺牲了什么？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "gen.techsys",
+      "name": "工程、数学与系统",
+      "en": "Engineering, Mathematics & Systems",
+      "type": "branch",
+      "domain": "general",
+      "layer": "structure",
+      "summary": "抽象、建模、系统思维、概率统计与工程取舍。",
+      "key_questions": [
+        "这个问题可以被怎样抽象和建模？模型忽略了什么？",
+        "在约束下如何做取舍、如何设定安全边际？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "ai-frontend",
+      "name": "AI 应用与前端技术",
+      "en": "AI Applications & Frontend Engineering",
+      "aliases": [
+        "AI 与前端"
+      ],
+      "type": "domain",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "深度轴 1：围绕 LLM 应用、Agent、评估与前端/Web 3D 工程化，既能判断技术方案边界，也能与算法、后端、设计、业务团队协作。",
+      "why": "决定技术方案是否可行、成本是否合理、风险是否可控，并能把技术语言翻译成业务取舍。",
+      "key_questions": [
+        "这个 AI 能力适合用规则、RAG、微调还是 Agent？成本与失败半径多大？",
+        "如何证明 AI 产品真的有效，而不是只在 demo 里好看？",
+        "前端/3D 方案在性能、体验与交付成本之间如何取舍？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "aid.llm",
+      "name": "LLM 基础与能力边界",
+      "en": "LLM Fundamentals & Limits",
+      "type": "branch",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "token/上下文窗口、训练与对齐直觉、幻觉与知识截止、推理模型与成本延迟。",
+      "key_questions": [
+        "什么时候该用大模型、RAG、微调，或者干脆用确定性规则？",
+        "一个惊艳的 demo，离可上线的生产系统还差哪几关？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "aid.agent",
+      "name": "Agent 与工具调用",
+      "en": "Agents & Tool Use",
+      "type": "branch",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "工具/函数调用、工作流 vs 自主 Agent、记忆、RAG、MCP 与人在环。",
+      "key_questions": [
+        "什么任务适合 Agent，什么任务用固定工作流更稳？",
+        "如何设计权限、确认点与回滚，把失败半径关进笼子？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "aid.eval",
+      "name": "评估、安全与成本",
+      "en": "Evaluation, Safety & Cost",
+      "type": "branch",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "离线评测、LLM-as-judge、黄金集、红队、护栏、延迟/成本与可观测性。",
+      "key_questions": [
+        "如何设计一套能进入迭代闭环的验收与回归评测？",
+        "哪些失效模式是演示时看不出来、上线后才爆发的？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "fe.arch",
+      "name": "前端架构与工程化",
+      "en": "Frontend Architecture & Engineering",
+      "type": "branch",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "HTML/CSS/JS 核心、框架与状态管理、构建工具、性能（Core Web Vitals）、可访问性与测试。",
+      "key_questions": [
+        "技术选型该按哪些维度评估，而不是按流行度？",
+        "性能与可维护性瓶颈如何定位、什么时候值得重构？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "fe.visual",
+      "name": "交互与 Web 3D",
+      "en": "Interaction & Web 3D",
+      "type": "branch",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "Three.js/WebGL、GLB 资产、渲染管线、交互设计、数据可视化与动效。",
+      "key_questions": [
+        "3D 方案的性能预算、资产体积与交互复杂度如何控制？",
+        "什么时候 2D/视频/预渲染比实时 3D 更合适？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "fe.delivery",
+      "name": "交付、协作与运维",
+      "en": "Delivery, Collaboration & Operations",
+      "type": "branch",
+      "domain": "ai-frontend",
+      "layer": "structure",
+      "summary": "Git/CI-CD、部署与回滚、可观测性、设计到代码、接口契约与安全基础。",
+      "key_questions": [
+        "如何与设计、后端、产品约定验收标准与接口边界？",
+        "上线风险如何提前识别、灰度与回滚？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med-crm",
+      "name": "医疗信息化与医院客户运营",
+      "en": "Healthcare Informatics & Hospital Customer Operations",
+      "aliases": [
+        "医疗信息化",
+        "医院客户运营"
+      ],
+      "type": "domain",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "深度轴 2：理解医院真实运行方式、关键角色与约束，能与院方、临床和合作伙伴专业对话，推动患者运营与信息化项目落地。",
+      "why": "医院是强约束、多角色、强合规的系统；不懂它的语言与约束，方案再好也推不动。",
+      "key_questions": [
+        "医院各角色（院长/信息科/临床/医保办）各自关心什么、怕什么？",
+        "一项患者运营/信息化举措如何证明价值、规避合规风险？",
+        "支付方式与政策变化如何改变医院的行为与预算？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med.policy",
+      "name": "医疗政策与支付",
+      "en": "Healthcare Policy & Payment",
+      "type": "branch",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "分级诊疗、医共体/医联体、DRG/DIP 支付、医保监管与公立医院考核。",
+      "key_questions": [
+        "支付方式如何改变医院的收入结构与行为？",
+        "哪些政策决定了医院信息化的预算与优先级？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med.his",
+      "name": "医院信息系统与数据",
+      "en": "Hospital Information Systems & Data",
+      "type": "branch",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "HIS/EMR/LIS/PACS、患者主索引、互联互通测评、电子病历评级、HL7/FHIR 与接口集成。",
+      "key_questions": [
+        "数据从哪来、口径是什么、系统之间怎么打通？",
+        "评级与监管要求对医院 IT 建设意味着什么？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med.crm",
+      "name": "患者关系与企微私域",
+      "en": "Patient Relationship & WeCom Private Operations",
+      "type": "branch",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "患者旅程、企微 SCRM、随访复诊、健康管理与运营指标（好友数/活跃/到院/转化）。",
+      "key_questions": [
+        "医疗机构做企微患者运营的真实约束是什么？医生为什么用/不用？",
+        "哪些指标能证明运营价值，哪些只是虚荣指标？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med.clinic",
+      "name": "专科业务与临床协作",
+      "en": "Specialty Care & Clinical Collaboration",
+      "type": "branch",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "门诊/住院流程、临床路径、专科病种运营、医生工作流与医患沟通。",
+      "key_questions": [
+        "医生的一天怎么工作，什么信息在什么时点才有用？",
+        "哪些环节是临床真正在意的痛点，而不是 IT 想象中的痛点？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med.quality",
+      "name": "医疗质量与患者安全",
+      "en": "Healthcare Quality & Patient Safety",
+      "type": "branch",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "质量指标体系、不良事件报告、临床路径与指南、检查表、根因分析与警报疲劳。",
+      "key_questions": [
+        "质量如何被定义、度量和改进？",
+        "为什么好的改进措施在落地时会变形？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "med.compliance",
+      "name": "合规、数据安全与伦理",
+      "en": "Compliance, Data Security & Ethics",
+      "type": "branch",
+      "domain": "med-crm",
+      "layer": "structure",
+      "summary": "个人信息保护法、数据安全法、医疗数据分级分类、知情同意、广告合规与伦理审查。",
+      "key_questions": [
+        "患者数据用于运营的边界在哪里？",
+        "企微触达、内容发布有哪些合规红线？"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "q.20261223.1",
+      "name": "默会知识",
+      "aliases": [
+        "缄默知识",
+        "默会维度",
+        "Tacit Dimension",
+        "波拉尼悖论",
+        "Polanyi's Paradox"
+      ],
+      "type": "concept",
+      "domain": "general",
+      "layer": "periphery",
+      "summary": "波兰尼提出：我们知道的比能说出来的多。大量从具体经验长出的判断（认脸、骑车、医生一眼看出'状态不对'）能立刻识别对错，却难以完整拆成规则；与之相对的是能用文字、图表、规则写清的明述知识。",
+      "status": "active",
+      "mastery": 0,
+      "tags": [
+        "认识论",
+        "专家研究",
+        "serendipity-2026-12-23",
+        "已归位"
+      ],
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "en": "Tacit Knowledge",
+      "layer_rationale": "通识底座默认 periphery（L1 认知），不纳入 20/80 考核、不进 frontier；与医生临床直觉（med.clinic）和 AI 评估（aid.eval）有真实连接，若反复出现再考虑深挖。",
+      "why": "听专家讲方法论，往往只得到他事后整理的明述版本；追问具体决策时刻（'上次你改判断时看到了什么'）才触达默会层。评估 AI 时也要分清准确率来自可解释机制，还是来自说不清来源的统计模式。",
+      "misconceptions": [
+        "'说不清'就是玄学或纯直觉——它有可观察特征：能迅速认出对/不对，却说不出全部判据；被追问时事后给的理由常与真实判断过程不完全一致",
+        "'默会'等于永久不可言传——通过案例、对比样例、反馈与带教，一部分默会判断可以慢慢外化成可讨论的线索"
+      ],
+      "sources": [
+        {
+          "title": "The Tacit Dimension",
+          "author": "Michael Polanyi",
+          "year": 1966,
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368",
+          "supports": "默会知识概念；'我们知道的比能说出来的多'；所有知识都根植于默会认知（2009 年芝加哥大学出版社再版）"
+        },
+        {
+          "title": "Polanyi's Paradox and the Shape of Employment Growth",
+          "author": "David Autor",
+          "year": 2014,
+          "url": "https://www.nber.org/papers/w20485",
+          "supports": "波拉尼悖论：对世界如何运转的知识常超出能明述的理解；解释自动化替代的边界与机器从例子中归纳的路线（NBER 工作论文，非同行评审）"
+        },
+        {
+          "title": "Knowledge How",
+          "author": "Jeremy Fantl / Stanford Encyclopedia of Philosophy",
+          "year": 2021,
+          "url": "https://plato.stanford.edu/entries/knowledge-how/",
+          "supports": "knowing how 与 knowing that 的区分；'知道如何'能否还原为'知道那个'在哲学中仍有争议"
+        }
+      ],
+      "evidence": [],
+      "key_questions": [
+        "上次你改变判断是什么时候？当时你看到了什么信号？",
+        "这些默会判断里，哪些能靠访谈/带教/对比样例部分外化，哪些只能靠长期在场积累？",
+        "评估 AI 时，准确率来自可解释机制还是无法说明的统计模式？"
+      ]
+    },
+    {
+      "id": "med.crm.adoption",
+      "name": "医生采纳与最小可用场景",
+      "type": "framework",
+      "domain": "med-crm",
+      "layer": "core",
+      "summary": "医生不是在培训会上'学会功能'才用，而是在某个真实时点发现它省事才留下来。采纳的起点通常是一个极小的动作（查看患者全景、看一条化验结果），而不是一整套功能。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [
+        "医生采纳",
+        "最小可用场景"
+      ],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Physician Adoption & Minimum Viable Use Case",
+      "layer_rationale": "core：产品推广每天的决策都绕回'医生为什么用/不用'；误解代价最大——把'功能未启用'当失败，会把资源投到错误动作上。",
+      "why": "不懂它，就会把'功能没启用'当成培训不到位，继续堆功能、加培训，医生反而更不用；懂它，会把'只用查看'当作合理起点，先证明单点价值。",
+      "misconceptions": [
+        "医生说不用是没学会——多数时候是没在正确时点遇到它，或遇上了但代价大于收益",
+        "采纳等于功能使用率高——采纳的分水岭是'删掉会不会不方便'"
+      ],
+      "key_questions": [
+        "医生上一次主动打开 医院私域 CRM 是为了看什么？哪个动作是'删掉就不行'的？",
+        "医疗机构医生一天能给非诊疗动作留多少分钟？",
+        "什么信号说明医生已经真的采纳，而不是礼貌配合？"
+      ]
+    },
+    {
+      "id": "med.crm.value-metrics",
+      "name": "患者运营价值度量",
+      "type": "framework",
+      "domain": "med-crm",
+      "layer": "core",
+      "summary": "把过程指标（好友数、会话量、活跃）与结果指标（复诊率、到院转化、失访召回、患者保留）分开看；终极目标不是数患者，而是倒推：先看医院/科室/医生实际得到了什么（收入、效率、口碑、留存），再回推 CRM 在其中贡献了哪一段、值多少钱。",
+      "status": "active",
+      "mastery": 1,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [
+        {
+          "title": "国家三级公立医院绩效考核操作手册（2019版）",
+          "author": "国家卫生健康委办公厅（国卫办医函〔2019〕492号）",
+          "year": 2019,
+          "url": "https://www.nhc.gov.cn/yzygj/c100068/201905/2b346daad3354252a7ea36d0556f9d9b.shtml",
+          "supports": "4方面55个可核对指标，含手术占比/四级手术比例/满意度；对象为三级公立医院，医疗机构仅借鉴口径逻辑"
+        },
+        {
+          "title": "《国务院办公厅关于加强三级公立医院绩效考核工作的意见》政策解读",
+          "author": "国家卫生健康委员会",
+          "year": 2019,
+          "url": "https://www.nhc.gov.cn/yzygj/c100067/201901/645f4172d36e4227953fc795452fa43c.shtml",
+          "supports": "考核结果与财政补助、医保支付、绩效工资总量及院长薪酬任免挂钩，院方认可可进考核的口径"
+        },
+        {
+          "title": "Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing",
+          "author": "Ron Kohavi, Diane Tang, Ya Xu",
+          "year": 2020,
+          "url": "https://doi.org/10.1017/9781108653985",
+          "supports": "定义关键指标与OEC、检验可信度、警惕Twyman定律；仅借口径与可信度原则"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-25",
+          "type": "session",
+          "scores": {
+            "mechanism": 1.0,
+            "transfer": 1.0,
+            "boundary": 0.5
+          },
+          "total": 0.875,
+          "passed": true,
+          "note": "三题批改：机制1(自行拆出好友院外新增vs存量私域、沟通质量、门诊增量与自然波动的区分，并给出到院归因链)；迁移1(按科室上线的朴素双重差分，含基线差异与差值变化方向判据)；边界0.5(否定货币ROI前提并自建无量纲加权运营指数，但未点信任/隐私约束且系数与量纲未自洽)。边界要点：收入口径不可得、归因口径需分层、自然转化率难剥离、宜选可核对的业务量指标。"
+        }
+      ],
+      "created": "2026-12-24",
+      "updated": "2026-12-25",
+      "en": "Value Metrics for Patient Operations",
+      "layer_rationale": "core：对院方和内部都要回答'这有什么用'；产品当前最缺这一层——暂时只能拿好友数当指标（现状），误导风险大。与 med.crm.funnel 强连接。",
+      "why": "不懂它，汇报只能用好友数、会话量，价值无法被院内决策者核对，项目停在'挺好但说不清'；懂了，才能从医院价值倒推 CRM 的定价与续费理由。",
+      "misconceptions": [
+        "好友数多说明运营做得好——好友数是库存不是产出；当前用它只是'暂时没有别的指标可用'",
+        "没有随机对照就什么都不能说——科室前后对比+未接入对照（双重差分）能给出可讨论的证据，只要口径写清",
+        "把门诊/住院收入直接算成 CRM 贡献——未扣自然转化，且收入数据本就不在 SaaS 库内"
+      ],
+      "key_questions": [
+        "医院实际得到了什么（收入/效率/口碑/留存），怎么算？",
+        "从这个价值回推，哪一段能归因到 CRM？",
+        "哪些指标一旦被考核就会被刷？"
+      ],
+      "review_step": 1,
+      "last_reviewed": "2026-12-25",
+      "next_review": "2026-12-26"
+    },
+    {
+      "id": "med.crm.trust-boundary",
+      "name": "触达边界与医患信任",
+      "type": "concept",
+      "domain": "med-crm",
+      "layer": "core",
+      "summary": "同一句复诊提醒，谁署名、在哪个时点发、发多密，决定它被当作'提醒'还是'营销'。合规只是最低线（医院对此敏感，实施中通常只轻提），信任是更紧的实际约束。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [
+        {
+          "title": "中华人民共和国个人信息保护法",
+          "author": "全国人民代表大会常务委员会",
+          "year": 2021,
+          "url": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+          "supports": "医疗健康信息与不满十四周岁未成年人信息属敏感个人信息（第二十八条），处理需单独同意（第二十九条）、不满十四周岁需监护人同意（第三十一条）——构成触达的法定下限"
+        }
+      ],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Outreach Boundaries & Patient Trust",
+      "layer_rationale": "core：患者容忍度比合规线更紧，是医生最在意的'会不会被患者烦'；踩一次骚扰医生会直接关掉企微。现状：产品在实施层面做得相对较好（有规范话术与触达约定），但不是系统层硬约束。",
+      "why": "不懂它，会以为'合规了就能发'，结果触达越多医生越不敢用，最后一刀切停掉。",
+      "misconceptions": [
+        "合规了就可以随便发——合规是下限，患者体感在上限",
+        "患者嫌烦说明运营做多了——多数是时点与署名不对，不是频次本身"
+      ],
+      "key_questions": [
+        "一周几条会从'提醒'变'骚扰'？",
+        "署名用医生本人还是医院，患者反应差在哪？",
+        "被拉黑/静默的比例能测吗？用什么代理指标？"
+      ]
+    },
+    {
+      "id": "med.crm.journey",
+      "name": "患者旅程与复诊时点",
+      "type": "concept",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "触达要挂在疾病的自然节奏上（初诊—检查—用药—复查），而不是挂在系统里'这个人是好友'。现状：基本能做到，但不是每个医院都做，多是部分医院的部分科室在做。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Patient Journey & Follow-up Timing",
+      "why": "不懂它，触达就只能按'好友列表'群发，谁收到都一样的话，等于没送达。",
+      "key_questions": [
+        "鼻炎、腺样体、分泌性中耳炎、听力筛查的复诊间隔各是多久？",
+        "哪个时点患者（家长）最愿意回消息？",
+        "为什么只有部分科室在用：是病种差异、人力，还是没人触发？"
+      ]
+    },
+    {
+      "id": "med.crm.chronic-followup",
+      "name": "慢病与术后随访闭环",
+      "type": "framework",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "复诊提醒、用药依从、术后复查三件事，各有触发规则与责任人。现状：系统已改进，任务已落到疾病的主管医生或护士。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [
+        {
+          "title": "互联网诊疗管理办法（试行）",
+          "author": "国家卫生健康委员会、国家中医药管理局（国卫医发〔2018〕25号）",
+          "year": 2018,
+          "url": "https://www.gov.cn/gongbao/content/2019/content_5358684.htm",
+          "supports": "第二条：互联网诊疗限部分常见病、慢性病复诊与家庭医生签约服务；第十六条：线上复诊须已有实体机构明确诊断，出现病情变化须终止并引导到院——决定了线上随访能承接什么、不能承接什么"
+        }
+      ],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Chronic Care & Post-op Follow-up Loop",
+      "why": "不懂它，随访会变成'系统发了就算完成'，失访的人没人真正去找。",
+      "key_questions": [
+        "随访由主管医生还是护士执行，责任如何划定？",
+        "几次未响应算失访/脱落？之后做什么？",
+        "落到人之后，完成率与医生负担各变成多少？"
+      ]
+    },
+    {
+      "id": "med.crm.caregiver",
+      "name": "服务对象是家长（儿童患者场景）",
+      "type": "concept",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "儿童患者场景里，服务对象是家长，不是孩子：加好友、看消息、做决策的都是家长，孩子是服务载体。系统里已有'关系'字段（多为家长）。要解决的是说话与实施导向上是否真的对家长负责，产品上不一定需要专门功能。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [
+        {
+          "title": "中华人民共和国个人信息保护法",
+          "author": "全国人民代表大会常务委员会",
+          "year": 2021,
+          "url": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+          "supports": "第二十八条把不满十四周岁未成年人的个人信息列为敏感个人信息；第三十一条要求处理时取得父母或其他监护人同意"
+        }
+      ],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Caregiver as the Client",
+      "why": "不懂它，会把面向成年患者的说法照搬到儿童场景（如'按时服药'），而家长真正焦虑的是'要不要做手术''会不会影响发育'；术语也会一直把责任说错对象。",
+      "misconceptions": [
+        "患儿是孩子，所以服务对象是孩子——服务对象与决策者都是家长，孩子是载体"
+      ],
+      "key_questions": [
+        "家长最关心的问题和医生最关心的问题差在哪？",
+        "实施/话术里怎么把'对家长负责'讲清楚，而不靠加功能？",
+        "孩子长大后（不再是儿童），关系字段与好友关系怎么处理？"
+      ]
+    },
+    {
+      "id": "med.crm.wecom-capability",
+      "name": "企业微信客户联系能力边界",
+      "type": "entity",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "平台能给什么，决定产品能承诺什么。现状产品能做群发与单发；群发必须成员手动确认（平台限制，无法自动化）；会话存档需按预算与合规要求单独开通；客户群、外部群、内部群不同，从微信迁来的外部群不具备应用条件。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [
+        {
+          "title": "企业微信开发者文档 · 客户联系",
+          "author": "腾讯企业微信",
+          "url": "https://developer.work.weixin.qq.com/document/path/92109",
+          "supports": "客户联系相关接口与权限配置；官方社区技术支持答复：自建应用不能直接与客户交互，向客户/客户群发消息须走创建群发（https://developer.work.weixin.qq.com/document/path/92135）并由成员确认，获取聊天记录需开通会话内容存档（https://developer.work.weixin.qq.com/document/path/91360），外部群不支持添加自建应用；访问日期 2026-12-24"
+        }
+      ],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "WeCom Customer Capability Boundaries",
+      "why": "不懂它，会在方案与报价里承诺'自动群发''自动监听回复'，交付时才发现做不到；也不明白外部群为什么不能放应用。",
+      "misconceptions": [
+        "企微会自动群发/自动回复——涉及平台限制，群发必须成员手动确认，自建应用不能直接与客户交互",
+        "买了会话存档就能拿全部聊天——需客户同意与单独开通，且外部群不支持自建应用机器人"
+      ],
+      "key_questions": [
+        "客户群 / 外部群 / 内部群三种群，各自能做什么、不能做什么？",
+        "会话存档的开通前提与经费门槛，谁承担、怎么算？",
+        "手动确认这一环，怎么让医生少点几下而不违规？"
+      ]
+    },
+    {
+      "id": "med.crm.identity-link",
+      "name": "好友与患者主索引关联",
+      "type": "mechanism",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "好友不等于患者：好友可能是患者的子女、也可能是患者的家长。现状系统已处理（靠关系字段 + 关联到院内患者信息），是'患者全景'可信的前提；手工关联的准确率与耗时仍是命门。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Linking WeCom Contacts to Patient Master Index",
+      "why": "不懂它，会把'好友数'和'患者数'混为一谈；一旦关联错人，等于把 A 的检查结果给 B 看，是信任与合规的双重事故。",
+      "misconceptions": [
+        "加了微信就是我的患者——好友可能是家长、子女或无效添加",
+        "关联只是技术活——关联错了是信息泄露，不是数据质量问题"
+      ],
+      "key_questions": [
+        "靠手机号/姓名/关系字段关联的准确率多高？",
+        "每天手工关联要花多少时间？错配代价谁承担？"
+      ]
+    },
+    {
+      "id": "med.crm.segmentation",
+      "name": "患者分层与标签 / 分群",
+      "type": "framework",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "分层是按维度（病种、复诊阶段、活跃度、家长角色）把患者切开来运营；标签是平面属性记录，客户状态是带生命周期的变量。现状：没有分层，用标签做分群管理——两者不是一回事，分层要不要做、怎么做仍在讨论。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Patient Stratification, Tagging & Grouping",
+      "why": "不懂它，会把'打了一堆标签'误当'已经分层'，结果触达仍是同一句话；也说不清'缺分层'到底卡住了什么。",
+      "misconceptions": [
+        "有标签就等于有分层——标签是属性记录，分层是运营上的切法",
+        "分层就是再加一套标签——可能只需把现有标签与客户状态按用途组合，不必新造体系"
+      ],
+      "key_questions": [
+        "现有标签（平面属性）与客户状态（带生命周期）各能支撑哪种分层？",
+        "按病种、复诊阶段、活跃度，哪个维度最值得先做？",
+        "没有分层时，一线用什么最小替代（按病种建群、手工标记）？"
+      ]
+    },
+    {
+      "id": "med.crm.funnel",
+      "name": "私域到院转化漏斗",
+      "type": "metric",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "好友→会话→到院→复诊→转介，每一层的口径要能和院内数据对上。现状已有获客模块：对非本院就诊过的患者，先在群里做初筛，再一对一宣教，最后落地到院，形成完整新客获客流程。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Private-Domain to Visit Funnel",
+      "why": "不懂它，就无法把'线上聊了多少'与'门诊多了多少'接起来，运营效果永远停在自说自话。",
+      "key_questions": [
+        "新客获客流程里，群初筛→一对一→到院，各层留存率是多少？",
+        "'到院'用 HIS 挂号还是就诊记录对齐？",
+        "老客复诊与拉新回流，应该分开算吗？"
+      ]
+    },
+    {
+      "id": "med.crm.doctor-incentive",
+      "name": "医生时间成本与激励",
+      "type": "mechanism",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "医生维护好友的意愿 = 收益感知 − 时间成本 − 风险感。现状未解决：有正向循环的医院里医生回报明显提高，但新医院里医生迈出第一步极难；我们只能找有潜力的医生先用起来再做典型推广，无法'创造'一个愿意投入的医生。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Physician Time Cost & Incentives",
+      "why": "不懂它，会把运营工作量默认压给最忙的医生，短期起量、几个月后归零；也解释不了为什么'找对人'比'培训到位'更关键。",
+      "misconceptions": [
+        "医生回报靠自觉或情怀——在有正向循环的医院，回报是真实可感知的",
+        "新医院推不动是话术问题——往往是启动成本无人承担"
+      ],
+      "key_questions": [
+        "有正向循环的医院里，医生的回报具体是什么（收入/效率/口碑/患者量）？能复刻吗？",
+        "新医院第一步由谁承担成本：医院、科室、厂商，还是医生自己？",
+        "'找有潜力的医生'能不能变成可识别的筛选标准？"
+      ]
+    },
+    {
+      "id": "med.crm.asset-ownership",
+      "name": "医生个人 IP 与医院资产归属",
+      "type": "debate",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "已有明确立场：医生在院工作期间的患者（含企微好友）属医院资产，个人 IP 依附于医院；医生离职带走患者属个人魅力问题，不在系统考虑范围。待解决的是'怎么算'：资产怎么计量、怎么交接。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Physician Personal Brand vs Hospital Data Asset",
+      "why": "不懂它，医院会担心资产落在医生个人手里而不敢投入，医生会担心为医院白干；立场已定，重点是度量与交接机制。",
+      "key_questions": [
+        "在职期间沉淀的好友，如何按医院资产计量？",
+        "医生离职/轮岗时，交接的边界与流程是什么？",
+        "这套立场怎么被医院（付款方）听懂并接受？"
+      ]
+    },
+    {
+      "id": "med.crm.online-boundary",
+      "name": "线上复诊与首诊边界",
+      "type": "framework",
+      "domain": "med-crm",
+      "layer": "support",
+      "summary": "法规划线（首诊不得线上、病情变化须到院），落地要回答'多老才算老病人'：口径可在「从未到院」「一定时间窗未就诊」或对接 HIS 设时间点之间选择；此外线上付费咨询与免费私域之间存在付费属性冲突，需与院方对齐。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "med.crm"
+      ],
+      "sources": [
+        {
+          "title": "互联网诊疗管理办法（试行）",
+          "author": "国家卫生健康委员会、国家中医药管理局（国卫医发〔2018〕25号）",
+          "year": 2018,
+          "url": "https://www.gov.cn/gongbao/content/2019/content_5358684.htm",
+          "supports": "第十六条：在线开展常见病、慢性病复诊须掌握病历资料并已明确诊断；出现病情变化需亲自诊查时应终止互联网诊疗并引导到院；不得对首诊患者开展互联网诊疗活动"
+        }
+      ],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Online Follow-up vs First Visit Boundary",
+      "why": "不懂它，客服或销售在话术里说不清谁能线上、谁该到院；也算不清'免费私域 vs 付费咨询'这笔账，说服不了医院。",
+      "misconceptions": [
+        "线上首诊只要医院同意就行——法规明确不允许",
+        "首诊需按时间窗与 HIS 口径界定",
+        "免费私域可能替代付费咨询，需核算院方收入影响"
+      ],
+      "key_questions": [
+        "时间窗与 HIS 口径如何取，院方更易接受？",
+        "付费线上咨询与免费私域如何并存？",
+        "和互联网医院打通时，付费属性怎么保留？"
+      ]
+    },
+    {
+      "id": "q.20261224.3",
+      "name": "有效好友怎么定义？有没有比好友数更能说明价值的指标？",
+      "type": "question",
+      "domain": "med-crm",
+      "layer": "inbox",
+      "summary": "待定问题：好友数已被用作指标（因为暂无替代），但它是库存不是产出。'有效好友'该按有会话、有复诊、还是已关联主索引定义？在推行新指标前，得先有一个可算、可被医院接受的口径。",
+      "status": "seed",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [
+        "80-20-map",
+        "种子"
+      ],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-24",
+      "updated": "2026-12-25",
+      "en": "Effective WeCom Contact & Value Metrics",
+      "layer_rationale": "价值度量的前置口径：有效好友怎么定义，决定库存指标能否向结果指标过渡",
+      "why": "它决定汇报与续费时拿什么说话，也是价值倒推的入口。",
+      "misconceptions": [
+        "'姆潘巴效应已被证明成立'——水结冰的粗放观察证据薄弱、缺乏统一定义；被理论与受控实验支持的是另一个命题（马尔可夫姆潘巴效应），同名不同指",
+        "'热水先结冰违反热力学'——受控条件下更热的水用时更长；热杯若真能反超，必有蒸发、溶解气体、过冷成核等额外差异"
+      ],
+      "key_questions": [
+        "有效好友：有会话 / 有复诊 / 已关联主索引，选哪个？",
+        "有没有一个口径能同时被医院财务、科主任、医生三方接受？"
+      ]
+    },
+    {
+      "id": "q.20261224.4",
+      "name": "分层到底要不要做、怎么做？标签能否直接拿来当分层？",
+      "type": "question",
+      "domain": "med-crm",
+      "layer": "inbox",
+      "summary": "待定问题：目前没有分层，只靠标签做分群管理。分层是必要的，但做法未定：是复用现有标签 + 客户状态组合，还是要新设一套分层的维度与规则？最小可行版本长什么样？",
+      "status": "seed",
+      "mastery": 0,
+      "aliases": [
+        "operationalism",
+        "操作主义",
+        "操作定义"
+      ],
+      "tags": [
+        "80-20-map",
+        "种子"
+      ],
+      "sources": [
+        {
+          "title": "Operationalism (Stanford Encyclopedia of Philosophy)",
+          "author": "Stanford Encyclopedia of Philosophy",
+          "year": 2023,
+          "url": "https://plato.stanford.edu/entries/operationalism/",
+          "supports": "操作主义定义与布里奇曼 1927 出处；强版本已被普遍批评为极端"
+        },
+        {
+          "title": "The Logic of Modern Physics",
+          "author": "P. W. Bridgman",
+          "year": 1927,
+          "supports": "操作性定义的原始出处（New York: Macmillan）；'概念等同于一组操作'（无在线链接，书目可查）"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-24",
+          "type": "reading",
+          "note": "姆潘巴效应之争：'先结冰'（开始结冰/完全冻硬/降到 0℃）无统一口径，导致支持者与质疑者各自举证——可与标签讨论并读"
+        }
+      ],
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "en": "Operational Definition",
+      "layer_rationale": "通识底座默认 periphery（L1 认知），不纳入 20/80 考核、不进 frontier；是检验争论与需求边界的一把通用尺子，与 gen.mind 知识论、med.crm 产品概念边界直接相关。",
+      "why": "分层是价值度量的中间层——没有它，触达无法差异化，也无法解释漏斗变化。",
+      "misconceptions": [
+        "'操作性定义就是给指标写个说明'——它原本是较激进的语义立场（意义=操作），今天多用的是弱版检验：口径不同，结论不可直接比较",
+        "'引操作主义就是奉它为唯一标准'——强 operationalism 已被普遍视为极端；把它当'先核对口径'的思考工具即可"
+      ],
+      "key_questions": [
+        "标签（平面属性）与客户状态（带生命周期）各支撑哪类分层？",
+        "按病种、复诊阶段、活跃度，先做哪个维度？",
+        "不改系统的前提下，一线能用的最小替代是什么？"
+      ]
+    },
+    {
+      "id": "q.20261224.1",
+      "name": "姆潘巴效应",
+      "en": "Mpemba Effect",
+      "aliases": [
+        "Mpemba effect",
+        "马尔可夫姆潘巴效应",
+        "Markovian Mpemba effect"
+      ],
+      "type": "concept",
+      "domain": "general",
+      "layer": "periphery",
+      "layer_rationale": "通识底座默认 periphery（L1 认知），不纳入 20/80 考核、不进 frontier；与水、非平衡物理（gen.nature）和定义之争（gen.mind）有真实连接，若反复出现再考虑深挖。",
+      "summary": "'热水比冷水先结冰'的著名说法：1969 年由姆潘巴与奥斯本在 Physics Education 记录。受控实验（Burridge & Linden 2016）在条件完全一致、冷却到 0℃ 时未发现该效应，并指出其缺乏统一科学定义、受蒸发/溶解气体/容器/过冷等混杂。2017–2020 年非平衡统计物理把一个更干净的问题重新命名为'马尔可夫姆潘巴效应'：服从马尔可夫动力学时，若初始更热的分布在最慢弛豫模式上分量更小，可更快到达平衡；胶体实验观测到可重复且与理论定量一致的加速冷却。",
+      "why": "争论多年双方都举得出例子，往往因为'先结冰'（开始结冰/完全冻硬/降到 0℃）没定义，其实在谈两个命题。迁移到系统思考：到平衡的快慢不全由'离平衡多远'决定，还由初态在能量景观上的形状决定——仅对马尔可夫型有固定弛豫模式的系统成立。",
+      "misconceptions": [
+        "'姆潘巴效应已被证明成立'——水结冰的粗放观察证据薄弱、缺乏统一定义；被理论与受控实验支持的是另一个命题（马尔可夫姆潘巴效应），同名不同指",
+        "'热水先结冰违反热力学'——受控条件下更热的水用时更长；热杯若真能反超，必有蒸发、溶解气体、过冷成核等额外差异"
+      ],
+      "sources": [
+        {
+          "title": "Cool?",
+          "author": "E. B. Mpemba & D. G. Osborne",
+          "year": 1969,
+          "url": "https://doi.org/10.1088/0031-9120/4/3/312",
+          "supports": "原始观察及其发表（Physics Education 4(3): 172–175）"
+        },
+        {
+          "title": "Questioning the Mpemba effect: hot water does not cool more quickly than cold",
+          "author": "Henry C. Burridge & Paul F. Linden",
+          "year": 2016,
+          "url": "https://www.nature.com/articles/srep37665",
+          "supports": "受控实验未发现该效应；效应缺乏统一科学定义；混杂因素梳理（Scientific Reports 6: 37665）"
+        },
+        {
+          "title": "Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse",
+          "author": "Zhiyue Lu & Oren Raz",
+          "year": 2017,
+          "url": "https://doi.org/10.1073/pnas.1701264114",
+          "supports": "马尔可夫姆潘巴效应的提出与判据、逆效应预言；明确不必然解释水结冰（PNAS 114: 5083–5088）"
+        },
+        {
+          "title": "Exponentially faster cooling in a colloidal system",
+          "author": "Avinash Kumar & John Bechhoefer",
+          "year": 2020,
+          "url": "https://doi.org/10.1038/s41586-020-2560-x",
+          "supports": "可控胶体体系中观测到可重复、与理论定量一致的强姆潘巴效应（Nature 584: 64–68）"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-24",
+          "type": "reading",
+          "note": "每日启发 2026-12-24《热水先结冰：一个被拆掉又被重建的效应》：名字没变、所指换了——从两杯水谁先结冰换成偏离平衡体系的弛豫快慢"
+        }
+      ],
+      "key_questions": [
+        "一个效应'是否存在'，取决于用什么操作去测它吗？",
+        "哪些系统里'初态形状'比'离目标距离'更能决定到位快慢？边界在哪？",
+        "同一个名词被重新定义后'救活'，这算原效应的胜利还是新命题的诞生？"
+      ],
+      "tags": [
+        "统计物理",
+        "非平衡",
+        "科学争议",
+        "serendipity-2026-12-24"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-24"
+    },
+    {
+      "id": "q.20261224.2",
+      "name": "操作性定义",
+      "en": "Operational Definition",
+      "aliases": [
+        "operationalism",
+        "操作主义",
+        "操作定义"
+      ],
+      "type": "concept",
+      "domain": "general",
+      "layer": "periphery",
+      "layer_rationale": "通识底座默认 periphery（L1 认知），不纳入 20/80 考核、不进 frontier；是检验争论与需求边界的一把通用尺子，与 gen.mind 知识论、med.crm 产品概念边界直接相关。",
+      "summary": "布里奇曼（P. W. Bridgman）在《The Logic of Modern Physics》（1927）提出：一个概念的意义由测量它的那组操作来界定（强版本：概念等同于操作）。这种强操作主义后来在哲学与心理学中被视为过时与极端，但其弱版提醒仍然有效：先问'这个概念用什么操作来量'，再看争论/需求是否在谈同一个东西。",
+      "why": "当争论持续多年、双方都举得出例子，或客户提的需求与团队定义对不上时，先核对测量口径与定义，再决定站队或接单。2026-12-24 讨论的两件事都卡在这里：姆潘巴效应的'先结冰'没有统一操作定义；需求讨论中同一术语被两种含义混用。",
+      "misconceptions": [
+        "'操作性定义就是给指标写个说明'——它原本是较激进的语义立场（意义=操作），今天多用的是弱版检验：口径不同，结论不可直接比较",
+        "'引操作主义就是奉它为唯一标准'——强 operationalism 已被普遍视为极端；把它当'先核对口径'的思考工具即可"
+      ],
+      "sources": [
+        {
+          "title": "Operationalism (Stanford Encyclopedia of Philosophy)",
+          "author": "Stanford Encyclopedia of Philosophy",
+          "year": 2023,
+          "url": "https://plato.stanford.edu/entries/operationalism/",
+          "supports": "操作主义定义与布里奇曼 1927 出处；强版本已被普遍批评为极端"
+        },
+        {
+          "title": "The Logic of Modern Physics",
+          "author": "P. W. Bridgman",
+          "year": 1927,
+          "supports": "操作性定义的原始出处（New York: Macmillan）；'概念等同于一组操作'（无在线链接，书目可查）"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-24",
+          "type": "reading",
+          "note": "姆潘巴效应之争：'先结冰'（开始结冰/完全冻硬/降到 0℃）无统一口径，导致支持者与质疑者各自举证——可与标签讨论并读"
+        }
+      ],
+      "key_questions": [
+        "上一次你调整了某个指标的测量口径后，结论跟着变了，是什么时候？",
+        "一条信息该进'标签'还是'客户状态'：看它有没有独立计算与生命周期，还是看它能否触发动作？",
+        "同名不同指的争论里，先统一哪一个'操作'最省事？"
+      ],
+      "tags": [
+        "科学哲学",
+        "定义",
+        "测量",
+        "serendipity-2026-12-24",
+        "工作证据"
+      ],
+      "status": "active",
+      "mastery": 0,
+      "created": "2026-12-24"
+    },
+    {
+      "id": "q.20261225.1",
+      "name": "归因证据等级与运营效率指数的系数怎么标定？",
+      "type": "question",
+      "domain": "med-crm",
+      "layer": "inbox",
+      "summary": "待定问题：三档口径各自能声称到什么证据等级；无量纲加权指数（落地=100、添加=0.1、自然日双向沟通=0.5、时间衰减=0.05/天）的系数含义、量纲与防刷边界如何定。",
+      "status": "seed",
+      "mastery": 0,
+      "aliases": [],
+      "tags": [],
+      "sources": [],
+      "evidence": [],
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "q.20261225.2",
+      "name": "色彩恒常性 / 光照先验",
+      "type": "concept",
+      "domain": "general",
+      "layer": "periphery",
+      "summary": "同一只白杯子在窗边和发黄台灯下都看着是白的：光照到物体再反射进眼睛时，'灯的颜色'和'物体本身的颜色'被乘在一起，只看结果无法唯一拆开，大脑只能先默认一个光源再把它扣掉。这种'换了光、东西看着还是老样子'的能力叫色彩恒常性；没拿到证据前先默认'这大概是哪种光'的猜想叫光照先验。2015 年蓝黑白金裙照片是它的大规模现实例子：Lafer-Sousa 等（N=1401）发现多数人稳定落在白金或蓝黑两类、有人前后切换、加入明确光线提示可翻转颜色，并提出冷/暖光源先验假说；Hesslinger & Carbon（N=48）打乱图片削弱光线线索后两派差异缩小；Winkler 等发现偏蓝更易被归给光线而非物体，取反色后几乎一致看成偏黄。争议：Gegenfurtner 等发现组间差别主要在明度而非色度，且呈连续谱而非干净两阵营。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [
+        "蓝黑白金裙",
+        "光照假设",
+        "先白话后名称"
+      ],
+      "tags": [
+        "视觉认知",
+        "光照先验",
+        "ELI5样板",
+        "serendipity-2026-12-25"
+      ],
+      "sources": [
+        {
+          "title": "Striking individual differences in color perception uncovered by 'the dress' photograph",
+          "author": "Rosa Lafer-Sousa, Katherine L. Hermann & Bevil R. Conway",
+          "year": 2015,
+          "url": "https://doi.org/10.1016/j.cub.2015.04.053",
+          "supports": "1401 人自由回答调查、年龄差异、同一人前后切换、光照先验假说及加入明确光线提示可翻转颜色"
+        },
+        {
+          "title": "The many colours of 'the dress'",
+          "author": "Karl R. Gegenfurtner, Marina Bloj & Matteo Toscani",
+          "year": 2015,
+          "url": "https://doi.org/10.1016/j.cub.2015.04.043",
+          "supports": "知觉呈连续谱而非两派；组间差异主要在明度而非色度；图像颜色分布接近自然日光使光照与反射率更难分开"
+        },
+        {
+          "title": "Asymmetries in blue-yellow color perception and in the color of 'the dress'",
+          "author": "Alissa D. Winkler, Lothar Spillmann, John S. Werner & Michael A. Webster",
+          "year": 2015,
+          "url": "https://doi.org/10.1016/j.cub.2015.05.004",
+          "supports": "偏蓝更易被归因于光源而非物体；取反色后几乎所有观察者把浅色条纹看成偏黄"
+        },
+        {
+          "title": "#TheDress: The Role of Illumination Information and Individual Differences in the Psychophysics of Perceiving White-Blue Ambiguities",
+          "author": "Vera M. Hesslinger & Claus-Christian Carbon",
+          "year": 2016,
+          "url": "https://doi.org/10.1177/2041669516645592",
+          "supports": "N=48 实验中打乱图片、削弱照明信息后，两派判断差异显著缩小"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-25",
+          "type": "reading",
+          "note": "每日启发 2026-12-25《同一条裙子，两派人都没说谎》；按同日修订的 ELI5 规范重写，术语压至 2 个且先白话后命名"
+        }
+      ],
+      "created": "2026-12-25",
+      "updated": "2026-12-25",
+      "en": "Color Constancy & Illuminant Priors",
+      "layer_rationale": "通识底座默认 periphery（L1 认知），不纳入 20/80 考核、不进 frontier；与视觉认知、艺术照明和'同一事实不同解释'有真实连接，若反复出现再考虑深挖。",
+      "why": "它把'分歧不在事实、而在默认前提'变成了一个可感知、可查证的具体机制；也确立了本文的 ELI5 写法样板——先给生活场景，再给术语名。",
+      "misconceptions": [
+        "'两派人谁色盲或谁在说谎'——同一组像素，不同光照先验可各自自洽地还原出不同颜色",
+        "'人眼像相机一样直接记录颜色'——相机需要显式估计光源做白平衡，人脑则是无意识地先猜再扣掉",
+        "'两阵营是截然分开的'——颜色匹配实验显示差别主要在有多亮，且呈连续分布"
+      ],
+      "key_questions": [
+        "同一张图为什么能一会儿看成白金、一会儿看成蓝黑？",
+        "手机和相机怎么学会'自动补光'，把黄灯下的白墙拍成白色？",
+        "同一块布在商场灯、日光和家里台灯下为什么像换了颜色？"
+      ]
+    },
+    {
+      "id": "q.20261225.3",
+      "name": "同一件事、两种解释：终点一致、线路不同",
+      "type": "concept",
+      "domain": "general",
+      "layer": "periphery",
+      "summary": "用户从与伴侣的育儿分歧中提炼的框架：同一份事实 → 各自默认的前提 → 对这件事的解释 → 结论 → 动作。双方的终点其实一致（都是替孩子着想），但触发方向与行进线路不同，在'路途中'的每个具体路口会导出相反动作，进而冲突；各自的好意还容易被对方误读（如被读成'纵容'或'太紧'）。用户希望先理解对方、向对方靠拢，让两人意见一致——对孩子而言，这给的不是更松或更紧，而是确定。具体家庭事件细节不入图，只留可复用的理解框架。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [
+        "先对齐终点再谈路口",
+        "解释框架分歧"
+      ],
+      "tags": [
+        "解释框架",
+        "对话生长",
+        "沟通",
+        "serendipity-2026-12-25"
+      ],
+      "sources": [],
+      "evidence": [
+        {
+          "date": "2026-12-25",
+          "type": "dialogue",
+          "note": "用户在对话中主动总结'理解、解释不同→结论不同→做法不同'、'终点一致但触发方向不同、路途中差异会很大'，并明确表达希望理解伴侣、向对方靠拢以减少孩子纠结与钻空子"
+        }
+      ],
+      "created": "2026-12-25",
+      "updated": "2026-12-25",
+      "en": "Same Facts, Different Default Premises",
+      "layer_rationale": "由用户日常对话自然长出，落在 gen.mind（心理、认知与哲学）；与当日泛知识文章同构，是'解释框架'苗圃中的第一条真实生活实例，暂不晋升深度轴。",
+      "why": "它第一次把'同一事实、不同默认前提'从阅读迁移到用户自己的真实关系里；可复用判据是：先摆共同终点，再谈路口分歧，而不是先争谁的方向对。",
+      "misconceptions": [
+        "'分歧等于目标不一致'——终点常一致，差异在默认前提与路径选择",
+        "'摆事实就能说服对方'——与颜色感知不同，此处还有情绪与被看见的需要，事实本身不足以消解误读"
+      ],
+      "key_questions": [
+        "在具体路口争执时，能不能先把双方共同的终点说出来？",
+        "我方的好意被读成另一种意思时，对方默认的前提是什么？",
+        "两人在哪些事项上意见一致，才足以给孩子'确定'？"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "general",
+      "to": "gen.nature",
+      "type": "contains"
+    },
+    {
+      "from": "general",
+      "to": "gen.history",
+      "type": "contains"
+    },
+    {
+      "from": "general",
+      "to": "gen.mind",
+      "type": "contains"
+    },
+    {
+      "from": "general",
+      "to": "gen.society",
+      "type": "contains"
+    },
+    {
+      "from": "general",
+      "to": "gen.art",
+      "type": "contains"
+    },
+    {
+      "from": "general",
+      "to": "gen.techsys",
+      "type": "contains"
+    },
+    {
+      "from": "ai-frontend",
+      "to": "aid.llm",
+      "type": "contains"
+    },
+    {
+      "from": "ai-frontend",
+      "to": "aid.agent",
+      "type": "contains"
+    },
+    {
+      "from": "ai-frontend",
+      "to": "aid.eval",
+      "type": "contains"
+    },
+    {
+      "from": "ai-frontend",
+      "to": "fe.arch",
+      "type": "contains"
+    },
+    {
+      "from": "ai-frontend",
+      "to": "fe.visual",
+      "type": "contains"
+    },
+    {
+      "from": "ai-frontend",
+      "to": "fe.delivery",
+      "type": "contains"
+    },
+    {
+      "from": "med-crm",
+      "to": "med.policy",
+      "type": "contains"
+    },
+    {
+      "from": "med-crm",
+      "to": "med.his",
+      "type": "contains"
+    },
+    {
+      "from": "med-crm",
+      "to": "med.crm",
+      "type": "contains"
+    },
+    {
+      "from": "med-crm",
+      "to": "med.clinic",
+      "type": "contains"
+    },
+    {
+      "from": "med-crm",
+      "to": "med.quality",
+      "type": "contains"
+    },
+    {
+      "from": "med-crm",
+      "to": "med.compliance",
+      "type": "contains"
+    },
+    {
+      "from": "gen.mind",
+      "to": "q.20261223.1",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261223.1",
+      "to": "med.clinic",
+      "type": "relates",
+      "note": "医生'一眼看出病人状态不对'是默会判断的典型场景；访谈某医生医生这类专家时，问具体决策时刻比问方法论更能触达"
+    },
+    {
+      "from": "q.20261223.1",
+      "to": "aid.eval",
+      "type": "relates",
+      "note": "评估 AI 产品时区分准确率来自可解释机制还是说不清的统计模式；模型能从例子学会、却未必说得清规则"
+    },
+    {
+      "from": "gen.nature",
+      "to": "q.20261224.1",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261224.1",
+      "to": "gen.mind",
+      "type": "relates",
+      "note": "'先结冰'（开始结冰/完全冻硬/降到 0℃）没有统一操作定义，支持者与质疑者其实在谈两个命题——效应是否存在取决于测量口径"
+    },
+    {
+      "from": "gen.mind",
+      "to": "q.20261224.2",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261224.1",
+      "to": "q.20261224.2",
+      "type": "relates",
+      "note": "'先结冰'没有统一操作定义，导致双方在谈两个命题；重新定义后才有可重复实验"
+    },
+    {
+      "from": "q.20261224.2",
+      "to": "med.crm",
+      "type": "relates",
+      "note": "术语边界：先核对「这个词指什么对象、怎么算」再谈需求；平面静态属性与带独立计算逻辑及生命周期的状态不混用，自动变化属状态+自动化规则"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.adoption",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.value-metrics",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.trust-boundary",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.journey",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.chronic-followup",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.caregiver",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.wecom-capability",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.identity-link",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.segmentation",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.funnel",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.doctor-incentive",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.asset-ownership",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "med.crm.online-boundary",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm.journey",
+      "to": "med.crm.adoption",
+      "type": "prerequisite",
+      "note": "先讲清医生在哪个时点有对话需求（复诊、看结果、术后复查），最小可用场景才成立"
+    },
+    {
+      "from": "med.crm.wecom-capability",
+      "to": "med.crm.adoption",
+      "type": "prerequisite",
+      "note": "平台能做/不能做，决定产品能给医生什么最小动作，不能先承诺再验证"
+    },
+    {
+      "from": "med.crm.doctor-incentive",
+      "to": "med.crm.adoption",
+      "type": "causes",
+      "note": "维护好友的时间成本谁来承担，直接决定医生是否继续用"
+    },
+    {
+      "from": "med.crm.journey",
+      "to": "med.crm.chronic-followup",
+      "type": "prerequisite",
+      "note": "先知道疾病的复诊节奏，再设计随访触发点（现状已落到主管医生/护士）"
+    },
+    {
+      "from": "med.crm.journey",
+      "to": "med.crm.caregiver",
+      "type": "prerequisite",
+      "note": "儿童耳鼻喉患者的旅程实际由家长走：加好友、看消息、做决定的都是家长"
+    },
+    {
+      "from": "med.crm.caregiver",
+      "to": "med.crm.segmentation",
+      "type": "prerequisite",
+      "note": "分层先按'谁在做决定'切一刀（家长 vs 本人），再谈病种与活跃度"
+    },
+    {
+      "from": "med.crm.value-metrics",
+      "to": "med.crm.funnel",
+      "type": "relates",
+      "note": "价值主张最终落在漏斗每一层的可核对口径上；口径对不上，价值就说不清"
+    },
+    {
+      "from": "med.crm.funnel",
+      "to": "med.crm.journey",
+      "type": "relates",
+      "note": "漏斗的每一层对应旅程上的一个时点，时点错了，层就断"
+    },
+    {
+      "from": "med.crm.segmentation",
+      "to": "med.crm.funnel",
+      "type": "relates",
+      "note": "没有分层，复诊提醒只能群发同一句话，漏斗中段无法区分对待"
+    },
+    {
+      "from": "med.crm.trust-boundary",
+      "to": "med.compliance",
+      "type": "relates",
+      "note": "合规给红线，信任决定同样合规的消息医生敢不敢发；实施中合规通常只轻提，怕影响上线"
+    },
+    {
+      "from": "med.crm.trust-boundary",
+      "to": "med.crm.online-boundary",
+      "type": "relates",
+      "note": "首诊不得线上、病情变化须引导到院；越线会同时踩合规与信任"
+    },
+    {
+      "from": "med.crm.identity-link",
+      "to": "med.his",
+      "type": "relates",
+      "note": "好友身份要关联到院内患者主索引（靠关系字段），才可能支撑患者全景"
+    },
+    {
+      "from": "med.crm.identity-link",
+      "to": "med.crm.trust-boundary",
+      "type": "relates",
+      "note": "关联错人=把 A 的检验结果给 B 看，是信任与合规的双重事故"
+    },
+    {
+      "from": "med.crm.asset-ownership",
+      "to": "med.crm.adoption",
+      "type": "relates",
+      "note": "明确'患者属医院'后，医生投入意愿与医院续费理由才有共同基础"
+    },
+    {
+      "from": "med.crm.asset-ownership",
+      "to": "med.crm.value-metrics",
+      "type": "relates",
+      "note": "资产归属定了立场，下一步是计量：好友作为医院资产怎么算、值多少"
+    },
+    {
+      "from": "med.crm.adoption",
+      "to": "med.crm.segmentation",
+      "type": "contrasts",
+      "note": "把分组/标签当采纳前提是反的：先有无需分层的单点价值，才谈得上分层（某医生只用患者全景即是此例，工作观察）"
+    },
+    {
+      "from": "med.crm.doctor-incentive",
+      "to": "med.clinic",
+      "type": "relates",
+      "note": "医生时间成本要放回门诊/住院工作流里估，不能按'有空就回消息'假设"
+    },
+    {
+      "from": "med.crm.online-boundary",
+      "to": "med.policy",
+      "type": "relates",
+      "note": "付费线上咨询 vs 免费私域的冲突，背后是互联网医院定价与医院收入结构"
+    },
+    {
+      "from": "med.crm",
+      "to": "q.20261224.3",
+      "type": "contains"
+    },
+    {
+      "from": "med.crm",
+      "to": "q.20261224.4",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261224.3",
+      "to": "med.crm.value-metrics",
+      "type": "relates",
+      "note": "有效好友的定义是价值度量的前置口径"
+    },
+    {
+      "from": "q.20261224.4",
+      "to": "med.crm.segmentation",
+      "type": "relates",
+      "note": "分层怎么做，是当前未决的产品问题"
+    },
+    {
+      "from": "q.20261225.1",
+      "to": "med.crm.value-metrics",
+      "type": "relates",
+      "note": "证据等级与指数标定决定价值主张能声称到什么程度"
+    },
+    {
+      "from": "gen.mind",
+      "to": "q.20261225.2",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261225.2",
+      "to": "gen.art",
+      "type": "relates",
+      "note": "同一块布在商场灯、日光和家里台灯下像换了颜色；画家与橱窗设计师据此挑灯"
+    },
+    {
+      "from": "gen.mind",
+      "to": "q.20261225.3",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261225.3",
+      "to": "q.20261225.2",
+      "type": "relates",
+      "note": "同构：同一份事实、默认前提不同→解释不同→结论与动作不同（裙子=默认光源，生活分歧=默认前提）。边界：颜色之争可各执一词且无独立可查的真实光源裁决，而人际分歧的终点可对齐、可对话协商，不能把'各有道理'直接当成结论"
+    }
+  ]
+}

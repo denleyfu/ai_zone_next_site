@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ai_zone_next · 知识图谱</title>
+<style>
+  :root {
+    --bg: #f3f1ea;
+    --panel: #fbfaf6;
+    --panel-2: #f6f3ec;
+    --ink: #1b2430;
+    --muted: #6c7683;
+    --line: #e4dfd3;
+    --accent: #1d5f5a;
+    --accent-soft: #dcebe8;
+    --shadow: 0 1px 2px rgba(25, 35, 45, .05), 0 8px 24px rgba(25, 35, 45, .05);
+    --d-general: #b45309;
+    --d-ai: #0f766e;
+    --d-med: #4338ca;
+    --l-core: #dc2626;
+    --l-support: #d97706;
+    --l-periphery: #0284c7;
+    --l-inbox: #7c3aed;
+    --l-structure: #7c8794;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151b;
+      --panel: #171c24;
+      --panel-2: #1c222c;
+      --ink: #e7ebf1;
+      --muted: #97a3b3;
+      --line: #2a3340;
+      --accent: #5fb8af;
+      --accent-soft: #1d3433;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25);
+      --d-general: #f59e0b;
+      --d-ai: #2dd4bf;
+      --d-med: #a5b4fc;
+      --l-core: #f87171;
+      --l-support: #fbbf24;
+      --l-periphery: #38bdf8;
+      --l-inbox: #a78bfa;
+      --l-structure: #94a3b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  a { color: var(--accent); }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px;
+    padding: 18px 26px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--d-ai), var(--d-med));
+    color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .5px;
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: .2px; }
+  .sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat {
+    padding: 6px 11px; border: 1px solid var(--line); border-radius: 9px;
+    background: var(--panel-2); font-size: 12px; color: var(--muted);
+  }
+  .stat b { color: var(--ink); font-size: 14px; margin-right: 3px; }
+  .layout {
+    display: grid;
+    grid-template-columns: 216px minmax(280px, 400px) minmax(320px, 1fr);
+    height: calc(100vh - 78px);
+    min-height: 560px;
+  }
+  .sidebar, .tree-pane, .detail-pane { overflow-y: auto; padding: 18px; }
+  .sidebar { border-right: 1px solid var(--line); background: var(--panel); padding: 16px 14px; }
+  .tree-pane { border-right: 1px solid var(--line); padding: 16px 14px; background: var(--panel-2); }
+  .detail-pane { padding: 22px 26px 40px; }
+  .panel-title {
+    font-size: 11px; font-weight: 650; letter-spacing: 1px; color: var(--muted);
+    text-transform: uppercase; margin: 14px 4px 8px;
+  }
+  .panel-title:first-child { margin-top: 0; }
+  .tabs { display: flex; flex-direction: column; gap: 4px; }
+  .tab {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; cursor: pointer;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+    background: transparent; color: var(--ink); font-size: 13px; font-family: inherit;
+  }
+  .tab:hover { background: var(--panel-2); }
+  .tab.active { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .tab .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .tab .cnt { color: var(--muted); font-size: 11px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    cursor: pointer; font-family: inherit; font-size: 12px;
+    padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--muted);
+  }
+  .chip:hover { color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  #search {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font-family: inherit; font-size: 13px; outline: none;
+  }
+  #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .legend { margin-top: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+  .hint {
+    margin-top: 18px; padding: 10px; border-radius: 9px; background: var(--panel-2);
+    border: 1px dashed var(--line); color: var(--muted); font-size: 11.5px; line-height: 1.6;
+  }
+  .hint code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--ink); }
+  .pane-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 0 4px 10px; font-size: 12px; color: var(--muted);
+  }
+  .pane-head #treeTitle { color: var(--ink); font-weight: 650; font-size: 13px; }
+  .tree-group { margin-bottom: 12px; }
+  .group-head {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    background: transparent; border: 0; cursor: pointer; padding: 9px 10px;
+    border-radius: 9px; font-family: inherit; color: var(--ink); text-align: left;
+  }
+  .group-head:hover { background: var(--panel); }
+  .group-dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .group-name { font-weight: 650; font-size: 14px; }
+  .group-meta { margin-left: auto; color: var(--muted); font-size: 11px; }
+  .group-body { padding: 2px 0 4px 18px; }
+  .branch-block { margin: 4px 0 8px; }
+  .branch-head {
+    display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px;
+    cursor: pointer; color: var(--ink); font-size: 12.5px; font-weight: 600;
+  }
+  .branch-head:hover { background: var(--panel); }
+  .branch-head::before { content: "▸"; color: var(--muted); font-size: 10px; transition: transform .15s; }
+  .branch-block.open > .branch-head::before { transform: rotate(90deg); }
+  .branch-children { display: none; padding-left: 12px; border-left: 1px dashed var(--line); margin-left: 10px; }
+  .branch-block.open > .branch-children { display: block; }
+  .empty-branch { color: var(--muted); font-size: 11.5px; padding: 5px 8px; font-style: italic; }
+  .node-row {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    padding: 6px 8px; margin: 3px 0; border-radius: 7px; cursor: pointer;
+    background: transparent; border: 1px solid transparent; color: var(--ink);
+    font-family: inherit; font-size: 12.5px; text-align: left;
+    border-left: 3px solid var(--l-structure);
+  }
+  .node-row:hover { background: var(--panel); }
+  .node-row.selected { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+  .node-row.layer-core { border-left-color: var(--l-core); }
+  .node-row.layer-support { border-left-color: var(--l-support); }
+  .node-row.layer-periphery { border-left-color: var(--l-periphery); }
+  .node-row.layer-inbox { border-left-color: var(--l-inbox); }
+  .node-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dots { display: inline-flex; gap: 2px; flex: none; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); display: block; }
+  .dots i.on { background: var(--accent); }
+  .minibadge { font-size: 10px; padding: 1px 5px; border-radius: 4px; color: var(--muted); background: var(--panel-2); flex: none; }
+  .flat-list .node-row { margin-bottom: 5px; }
+  .flat-path { color: var(--muted); font-size: 10.5px; margin: -2px 0 6px 12px; }
+  .empty-state { color: var(--muted); padding: 24px 8px; font-size: 12.5px; line-height: 1.8; }
+  .detail-empty { max-width: 660px; }
+  .detail-empty h2 { margin: 0 0 8px; font-size: 22px; }
+  .detail-empty p { color: var(--muted); line-height: 1.8; }
+  .domain-cards { display: grid; gap: 10px; margin-top: 16px; }
+  .domain-card {
+    padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+    box-shadow: var(--shadow); border-top: 3px solid var(--d-structure, var(--line));
+  }
+  .domain-card h3 { margin: 0 0 4px; font-size: 15px; }
+  .domain-card p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .kicker .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+  .kicker .tag.layer-core { color: var(--l-core); border-color: color-mix(in srgb, var(--l-core) 35%, transparent); }
+  .kicker .tag.layer-support { color: var(--l-support); border-color: color-mix(in srgb, var(--l-support) 40%, transparent); }
+  .kicker .tag.layer-periphery { color: var(--l-periphery); border-color: color-mix(in srgb, var(--l-periphery) 40%, transparent); }
+  .kicker .tag.layer-inbox { color: var(--l-inbox); border-color: color-mix(in srgb, var(--l-inbox) 40%, transparent); }
+  .detail-pane h2 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; letter-spacing: .2px; }
+  .detail-alias { color: var(--muted); font-size: 12.5px; margin-bottom: 16px; }
+  .mastery-box {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+    padding: 14px 16px; margin: 14px 0 18px;
+  }
+  .mastery-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+  .mastery-head b { color: var(--ink); font-size: 14px; }
+  .ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .step { text-align: center; padding: 7px 3px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); font-size: 11px; color: var(--muted); position: relative; }
+  .step b { display: block; font-size: 11px; font-weight: 600; color: var(--ink); }
+  .step.reached { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .step.target::after { content: "目标"; position: absolute; top: -8px; right: -4px; font-size: 9px; padding: 1px 4px; border-radius: 4px; background: var(--accent); color: #fff; }
+  .detail-section { margin: 18px 0; }
+  .detail-section h3 { font-size: 12px; letter-spacing: .6px; color: var(--muted); margin: 0 0 7px; font-weight: 650; }
+  .detail-section p { margin: 0; line-height: 1.8; }
+  .detail-section ul { margin: 0; padding-left: 18px; line-height: 1.8; }
+  .detail-section li { margin: 3px 0; }
+  .why-box { padding: 11px 13px; border-radius: 9px; background: var(--panel); border: 1px solid var(--line); line-height: 1.8; }
+  .edge-list { display: flex; flex-direction: column; gap: 6px; }
+  .edge-item {
+    display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--panel); border: 1px solid var(--line); font-size: 12.5px;
+  }
+  .edge-rel { font-size: 10.5px; color: var(--muted); flex: none; padding: 2px 6px; background: var(--panel-2); border-radius: 5px; }
+  .edge-link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: left; }
+  .edge-link:hover { text-decoration: underline; }
+  .edge-note { color: var(--muted); font-size: 11.5px; margin: 2px 0 0 0; }
+  .source-item { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; line-height: 1.7; }
+  .source-item:last-child { border-bottom: 0; }
+  .source-item .meta { color: var(--muted); font-size: 11.5px; }
+  .history-list { display: flex; flex-direction: column; gap: 8px; }
+  .history-item {
+    padding: 10px 12px; border-radius: 9px; background: var(--panel);
+    border: 1px solid var(--line); font-size: 12.5px; line-height: 1.75;
+  }
+  .history-title { font-weight: 650; color: var(--ink); }
+  .history-body { color: var(--muted); margin-top: 3px; }
+  .history-item a { color: var(--accent); font-size: 11.5px; display: inline-block; margin-top: 5px; }
+  .history-item a:hover { text-decoration: underline; }
+  .history-kv { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .history-item details { margin-top: 6px; }
+  .history-item summary { color: var(--accent); cursor: pointer; font-size: 11.5px; }
+  .history-full {
+    white-space: pre-wrap; font-size: 12px; color: var(--ink); line-height: 1.7;
+    margin-top: 7px; padding: 10px 12px; max-height: 360px; overflow: auto;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px;
+  }
+  .taglist { display: flex; flex-wrap: wrap; gap: 5px; }
+  .taglist span { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+  .muted { color: var(--muted); }
+  .small { font-size: 11.5px; }
+  footer.note { margin-top: 26px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 1050px) {
+    .layout { grid-template-columns: 190px 1fr; height: auto; }
+    .detail-pane { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+    .tree-pane { border-right: 0; }
+  }
+  @media (max-width: 720px) {
+    .layout { display: block; height: auto; }
+    .sidebar, .tree-pane { border: 0; border-bottom: 1px solid var(--line); }
+    .tabs { flex-direction: row; flex-wrap: wrap; }
+    .tab { width: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">azn</div>
+    <div>
+      <h1>ai_zone_next · 知识图谱</h1>
+      <p class="sub">通识底座（广度）× 深度轴（深度）· 每天 15–20 分钟，长出能与专家对话的知识树</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="panel-title">领域</div>
+    <div class="tabs" id="domainTabs"></div>
+    <div class="panel-title">筛选</div>
+    <div class="chips" id="layerFilter"></div>
+    <div class="panel-title">搜索</div>
+    <input id="search" type="search" placeholder="节点名 / 别名 / 摘要 / id" autocomplete="off">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--l-core)"></i>core 核心（目标 L3）</span>
+      <span><i class="sw" style="background:var(--l-support)"></i>support 支撑（目标 L2）</span>
+      <span><i class="sw" style="background:var(--l-periphery)"></i>periphery 外围（目标 L1）</span>
+      <span><i class="sw" style="background:var(--l-inbox)"></i>inbox 种子问题</span>
+    </div>
+    <div class="hint">
+      图谱从对话中生长：<br>
+      读 <code>articles/今天.md</code> → 回应 → 生成补丁 →<br>
+      <code>python3 scripts/azn.py import patches/xxx.json</code><br>
+      重新导出：<code>python3 scripts/azn.py export</code>
+    </div>
+  </aside>
+
+  <main class="tree-pane">
+    <div class="pane-head">
+      <span id="treeTitle">全部领域</span>
+      <span id="treeMeta" class="muted"></span>
+    </div>
+    <div id="tree" class="tree"></div>
+  </main>
+
+  <section class="detail-pane" id="detail"></section>
+</div>
+
+<script>
+const GRAPH = /*__GRAPH_DATA__*/;
+const HISTORY = /*__HISTORY_DATA__*/ || {};
+
+const LAYER_CN = { core: "核心层", support: "支撑层", periphery: "外围层", inbox: "种子问题", structure: "骨架" };
+const TYPE_CN = {
+  domain: "领域", branch: "分支", question: "种子问题", concept: "概念", mechanism: "机制",
+  metric: "指标", framework: "框架/模型", entity: "机构/标准/产品", case: "案例", debate: "争议/流派"
+};
+const MASTERY_CN = ["未知", "认知", "理解", "判断", "引领"];
+const EDGE_CN = {
+  contains: "归属", prerequisite: "前置", relates: "相关", contrasts: "易混/对立",
+  causes: "因果", measures: "度量", applies_to: "应用于", analogy: "类比"
+};
+const DOMAIN_COLOR_VAR = { general: "--d-general", "ai-frontend": "--d-ai", "med-crm": "--d-med" };
+
+const state = { domain: "all", layer: "all", query: "", selected: null, collapsed: new Set() };
+
+const nodes = GRAPH.nodes || [];
+const edges = GRAPH.edges || [];
+const byId = new Map(nodes.map(n => [n.id, n]));
+const childrenOf = new Map();
+edges.forEach(e => {
+  if (e.type === "contains") {
+    if (!childrenOf.has(e.from)) childrenOf.set(e.from, []);
+    childrenOf.get(e.from).push(e.to);
+  }
+});
+const domains = nodes.filter(n => n.type === "domain");
+const layerOrder = { core: 0, support: 1, periphery: 2, inbox: 3, structure: 4 };
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function domainColor(id) {
+  const v = DOMAIN_COLOR_VAR[id];
+  return v ? cssVar(v) : cssVar("--l-structure");
+}
+function targetMastery(node) {
+  if (!["core", "support", "periphery"].includes(node.layer)) return null;
+  if (node.pillar) return node.layer === "core" ? 4 : ({ support: 2, periphery: 1 })[node.layer];
+  return ({ core: 3, support: 2, periphery: 1 })[node.layer];
+}
+function isKnowledge(node) {
+  return ["core", "support", "periphery"].includes(node.layer);
+}
+function isBreadth(node) {
+  return node.domain === "general";
+}
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+function sortedChildren(id) {
+  return (childrenOf.get(id) || []).slice().sort((a, b) => {
+    const na = byId.get(a), nb = byId.get(b);
+    if (!na || !nb) return 0;
+    return (layerOrder[na.layer] ?? 9) - (layerOrder[nb.layer] ?? 9) || (na.name || a).localeCompare(nb.name || b, "zh");
+  });
+}
+function matchesQuery(node, q) {
+  if (!q) return true;
+  const hay = [node.id, node.name, node.en, node.summary, node.why, ...(node.aliases || []), ...(node.tags || [])]
+    .filter(Boolean).join(" ").toLowerCase();
+  return hay.includes(q);
+}
+function matchesLayer(node, layer) {
+  if (layer === "all") return true;
+  if (layer === "inbox") return node.layer === "inbox";
+  return node.layer === layer;
+}
+function countNodes(domainId) {
+  return nodes.filter(n => (n.layer === "inbox" || isKnowledge(n)) && (domainId === "all" || n.domain === domainId)).length;
+}
+
+/* ---------- 顶栏统计 ---------- */
+function renderStats() {
+  const wrap = document.getElementById("stats");
+  wrap.innerHTML = "";
+  const depth = nodes.filter(n => isKnowledge(n) && !isBreadth(n));
+  const breadth = nodes.filter(n => isKnowledge(n) && isBreadth(n));
+  const inbox = nodes.filter(n => n.layer === "inbox");
+  const reached = depth.filter(n => (n.mastery || 0) >= (targetMastery(n) || 1));
+  const due = depth.filter(n => n.next_review && n.next_review <= new Date().toISOString().slice(0, 10));
+  [
+    [domains.length, "领域/根"],
+    [depth.length, "深度轴节点"],
+    [breadth.length, "通识节点"],
+    [reached.length + "/" + depth.length, "深度达标"],
+    [inbox.length, "种子问题"],
+    [due.length, "待复习"]
+  ].forEach(([num, label]) => {
+    const s = el("div", "stat");
+    s.appendChild(el("b", null, String(num)));
+    s.appendChild(document.createTextNode(label));
+    wrap.appendChild(s);
+  });
+}
+
+/* ---------- 侧栏 ---------- */
+function renderSidebar() {
+  const tabs = document.getElementById("domainTabs");
+  tabs.innerHTML = "";
+  const makeTab = (id, label, color) => {
+    const btn = el("button", "tab" + (state.domain === id ? " active" : ""));
+    btn.type = "button";
+    const left = el("span");
+    const dot = el("span", "dot");
+    dot.style.background = color;
+    left.appendChild(dot);
+    left.appendChild(document.createTextNode(" " + label));
+    btn.appendChild(left);
+    btn.appendChild(el("span", "cnt", String(countNodes(id))));
+    btn.addEventListener("click", () => { state.domain = id; state.selected = null; renderAll(); });
+    tabs.appendChild(btn);
+  };
+  makeTab("all", "全部", cssVar("--ink"));
+  domains.forEach(d => makeTab(d.id, d.name || d.id, domainColor(d.id)));
+
+  const lf = document.getElementById("layerFilter");
+  lf.innerHTML = "";
+  [["all", "全部"], ["core", "核心"], ["support", "支撑"], ["periphery", "外围"], ["inbox", "种子问题"]].forEach(([key, label]) => {
+    const b = el("button", "chip" + (state.layer === key ? " active" : ""), label);
+    b.type = "button";
+    b.addEventListener("click", () => { state.layer = key; renderAll(); });
+    lf.appendChild(b);
+  });
+}
+
+/* ---------- 树 ---------- */
+function nodeRow(node, opts = {}) {
+  const row = el("button", "node-row layer-" + node.layer + (state.selected === node.id ? " selected" : ""));
+  row.type = "button";
+  row.title = node.summary || node.name || node.id;
+  row.appendChild(el("span", "node-name", opts.label || node.name || node.id));
+  if (isKnowledge(node)) {
+    const tm = targetMastery(node);
+    const dots = el("span", "dots");
+    for (let i = 1; i <= 4; i++) {
+      const d = el("i", i <= (node.mastery || 0) ? "on" : "");
+      dots.appendChild(d);
+    }
+    row.appendChild(dots);
+    row.appendChild(el("span", "minibadge", "L" + (node.mastery || 0) + "/" + tm));
+  } else if (node.layer === "inbox") {
+    row.appendChild(el("span", "minibadge", "seed"));
+  }
+  row.addEventListener("click", () => selectNode(node.id));
+  return row;
+}
+
+function renderTree() {
+  const tree = document.getElementById("tree");
+  tree.innerHTML = "";
+  const q = state.query.trim().toLowerCase();
+  const title = document.getElementById("treeTitle");
+  const meta = document.getElementById("treeMeta");
+
+  const activeDomain = state.domain === "all" ? null : byId.get(state.domain);
+  title.textContent = activeDomain ? activeDomain.name : "全部领域";
+  meta.textContent = q ? "搜索模式" : "点击节点看详情";
+
+  // 搜索：扁平结果
+  if (q) {
+    const hits = nodes.filter(n => n.type !== "domain" && n.type !== "branch" && matchesQuery(n, q));
+    const visible = hits.filter(n => matchesLayer(n, state.layer));
+    meta.textContent = "找到 " + visible.length + " 个";
+    if (!visible.length) {
+      tree.appendChild(el("div", "empty-state", "没有匹配的节点。试试换一个关键词，或者先读今日启发、记一个种子问题。"));
+      return;
+    }
+    const list = el("div", "flat-list");
+    visible.forEach(n => {
+      const row = nodeRow(n);
+      list.appendChild(row);
+      const dom = byId.get(n.domain);
+      list.appendChild(el("div", "flat-path", (dom ? dom.name : n.domain) + " · " + (TYPE_CN[n.type] || n.type)));
+    });
+    tree.appendChild(list);
+    return;
+  }
+
+  const groups = state.domain === "all" ? domains : domains.filter(d => d.id === state.domain);
+  groups.forEach(dom => {
+    const block = el("div", "tree-group");
+    const head = el("button", "group-head");
+    head.type = "button";
+    const dot = el("span", "group-dot");
+    dot.style.background = domainColor(dom.id);
+    head.appendChild(dot);
+    head.appendChild(el("span", "group-name", dom.name || dom.id));
+    const count = nodes.filter(n => n.domain === dom.id && n.id !== dom.id).length;
+    head.appendChild(el("span", "group-meta", dom.id === "general" ? "广度底座 · " + count : count + " 项"));
+    head.addEventListener("click", () => selectNode(dom.id));
+    block.appendChild(head);
+
+    const body = el("div", "group-body");
+    const branches = sortedChildren(dom.id);
+
+    branches.forEach(br => {
+      const brNode = byId.get(br);
+      if (!brNode) return;
+      const bblock = el("div", "branch-block" + ((state.layer === "all" || state.layer === "inbox") ? " open" : ""));
+      const bhead = el("div", "branch-head");
+      bhead.appendChild(el("span", null, brNode.name || br));
+      bhead.addEventListener("click", () => { bblock.classList.toggle("open"); });
+      bblock.appendChild(bhead);
+
+      const kidsWrap = el("div", "branch-children");
+      const kids = sortedChildren(br).filter(k => matchesLayer(byId.get(k) || {}, state.layer));
+      if (!kids.length) {
+        kidsWrap.appendChild(el("div", "empty-branch", state.layer === "inbox" ? "暂无种子问题" : "暂无节点，等待从讨论中长出"));
+      } else {
+        kids.forEach(k => {
+          const kn = byId.get(k);
+          if (kn) kidsWrap.appendChild(nodeRow(kn));
+        });
+      }
+      bblock.appendChild(kidsWrap);
+      body.appendChild(bblock);
+    });
+
+    if (body.childNodes.length === 0) {
+      const allB = sortedChildren(dom.id).filter(id => byId.get(id));
+      if (!allB.length) body.appendChild(el("div", "empty-branch", "这个领域还没有分支。"));
+    }
+    block.appendChild(body);
+
+    // 归入该领域但未挂到分支下的节点
+    const unparented = nodes.filter(n => n.domain === dom.id && n.id !== dom.id && n.layer !== "inbox" &&
+      !edges.some(e => e.type === "contains" && e.to === n.id) && matchesLayer(n, state.layer));
+    if (unparented.length) {
+      const wrap = el("div", "group-body");
+      unparented.forEach(n => wrap.appendChild(nodeRow(n)));
+      block.appendChild(wrap);
+    }
+    tree.appendChild(block);
+  });
+
+  // 种子问题 inbox
+  if (state.layer === "all" || state.layer === "inbox") {
+    const inboxNodes = nodes.filter(n => n.layer === "inbox" && (state.domain === "all" || n.domain === state.domain));
+    if (inboxNodes.length) {
+      const block = el("div", "tree-group");
+      const head = el("div", "group-head");
+      head.appendChild(el("span", "group-name", "种子问题 · inbox"));
+      head.appendChild(el("span", "group-meta", inboxNodes.length + " 个待归类"));
+      block.appendChild(head);
+      const body = el("div", "group-body");
+      inboxNodes.forEach(n => body.appendChild(nodeRow(n)));
+      block.appendChild(body);
+      tree.appendChild(block);
+    }
+  }
+
+  if (!tree.childNodes.length) {
+    tree.appendChild(el("div", "empty-state", "当前筛选下没有内容。试试切换领域或筛选条件。"));
+  }
+}
+
+/* ---------- 详情 ---------- */
+function selectNode(id) {
+  state.selected = id;
+  renderTree();
+  renderDetail();
+  const pane = document.getElementById("detail");
+  pane.scrollTop = 0;
+}
+
+function section(title, build) {
+  const sec = el("div", "detail-section");
+  sec.appendChild(el("h3", null, title));
+  build(sec);
+  return sec;
+}
+
+function renderHistory(node) {
+  const id = node.id;
+  const sessions = (HISTORY.sessions || []).filter(s => s.node === id);
+  const answers = (HISTORY.answer_log || []).filter(a => a.node_id === id);
+  const journal = (HISTORY.journal || []).filter(j => j.node_id === id);
+  if (!sessions.length && !answers.length && !journal.length) return null;
+  return section("学习记录", sec => {
+    const box = el("div", "history-list");
+    if (journal.length) {
+      journal.slice().reverse().forEach(j => {
+        const item = el("div", "history-item");
+        item.appendChild(el("div", "history-title", [j.date, j.title || "思考与讨论"].filter(Boolean).join(" · ")));
+        if (j.summary) item.appendChild(el("div", "history-body", j.summary));
+        if (j.scores) item.appendChild(el("div", "history-kv", "三题：" + j.scores));
+        if (j.body) {
+          const d = el("details");
+          d.appendChild(el("summary", null, "展开完整思考与批改记录"));
+          d.appendChild(el("div", "history-full", j.body));
+          item.appendChild(d);
+        }
+        if (j.body_path) {
+          const href = "../" + String(j.body_path).replace(/^\/+/, "");
+          const a = el("a", null, "↗ 打开记录文件（" + j.body_path + "）");
+          a.href = href;
+          item.appendChild(a);
+        }
+        box.appendChild(item);
+      });
+    }
+    if (answers.length) {
+      answers.slice().reverse().forEach(a => {
+        const item = el("div", "history-item");
+        item.appendChild(el("div", "history-title", [a.date, a.topic || "三题检验"].filter(Boolean).join(" · ")));
+        item.appendChild(el("div", "history-kv", ["机制 " + a.mechanism, "迁移 " + a.transfer, "边界 " + a.boundary, "综合 " + a.total, a.mastery].filter(Boolean).join(" ｜ ")));
+        if (a.note) item.appendChild(el("div", "history-body", a.note));
+        box.appendChild(item);
+      });
+    }
+    if (sessions.length) {
+      sessions.slice().reverse().forEach(s => {
+        const item = el("div", "history-item");
+        const kinds = { lesson: "精讲", review: "复习", seed: "种子归位", dialogue: "专家演练", apply: "工作应用" };
+        const kind = kinds[s.kind] || s.kind || "打卡";
+        item.appendChild(el("div", "history-title", [s.date, kind, s.minutes ? s.minutes + " 分钟" : ""].filter(Boolean).join(" · ")));
+        if (s.note) item.appendChild(el("div", "history-body", s.note));
+        box.appendChild(item);
+      });
+    }
+    sec.appendChild(box);
+  });
+}
+
+function renderDetail() {
+  const pane = document.getElementById("detail");
+  pane.innerHTML = "";
+  const node = state.selected ? byId.get(state.selected) : null;
+  if (!node) {
+    pane.appendChild(renderOverview());
+    return;
+  }
+  const dom = byId.get(node.domain);
+
+  const kicker = el("div", "kicker");
+  kicker.appendChild(el("span", "tag layer-" + node.layer, LAYER_CN[node.layer] || node.layer));
+  kicker.appendChild(el("span", "tag", TYPE_CN[node.type] || node.type));
+  if (dom) kicker.appendChild(el("span", "tag", dom.name || dom.id));
+  pane.appendChild(kicker);
+
+  pane.appendChild(el("h2", null, node.name || node.id));
+  const aliasBits = [node.en, ...(node.aliases || []), node.id].filter(Boolean);
+  pane.appendChild(el("div", "detail-alias", aliasBits.join(" · ")));
+
+  // 掌握度阶梯
+  if (isKnowledge(node)) {
+    const tm = targetMastery(node);
+    const box = el("div", "mastery-box");
+    const head = el("div", "mastery-head");
+    const left = el("span");
+    left.appendChild(document.createTextNode("当前掌握度 "));
+    left.appendChild(el("b", null, "L" + (node.mastery || 0) + " " + (MASTERY_CN[node.mastery || 0] || "")));
+    head.appendChild(left);
+    head.appendChild(el("span", null, "目标 L" + tm + " · " + (node.pillar ? "支柱节点" : LAYER_CN[node.layer])));
+    box.appendChild(head);
+    const ladder = el("div", "ladder");
+    for (let i = 0; i <= 4; i++) {
+      const step = el("div", "step" + (i <= (node.mastery || 0) ? " reached" : "") + (i === tm ? " target" : ""));
+      step.appendChild(el("b", null, "L" + i));
+      step.appendChild(document.createTextNode(MASTERY_CN[i]));
+      ladder.appendChild(step);
+    }
+    box.appendChild(ladder);
+    pane.appendChild(box);
+  }
+
+  if (node.summary) {
+    pane.appendChild(section("是什么", sec => sec.appendChild(el("p", null, node.summary))));
+  }
+  if (node.why) {
+    pane.appendChild(section("为什么值得懂", sec => sec.appendChild(el("div", "why-box", node.why))));
+  }
+  if (node.layer_rationale) {
+    pane.appendChild(section("分层理由", sec => sec.appendChild(el("p", "small muted", node.layer_rationale))));
+  }
+  if (node.key_questions && node.key_questions.length) {
+    pane.appendChild(section("这一块的关键问题", sec => {
+      const ul = el("ul");
+      node.key_questions.forEach(q => ul.appendChild(el("li", null, q)));
+      sec.appendChild(ul);
+    }));
+  }
+
+  // 连线
+  const related = edges.filter(e => e.from === node.id || e.to === node.id);
+  if (related.length) {
+    pane.appendChild(section("它在图谱里连着谁", sec => {
+      const list = el("div", "edge-list");
+      related.forEach(e => {
+        const otherId = e.from === node.id ? e.to : e.from;
+        const other = byId.get(otherId);
+        if (!other) return;
+        const item = el("div", "edge-item");
+        const rel = el("span", "edge-rel", EDGE_CN[e.type] || e.type);
+        const arrow = el("span", "muted small", e.from === node.id ? "→" : "←");
+        const link = el("button", "edge-link", other.name || other.id);
+        link.type = "button";
+        link.addEventListener("click", () => selectNode(other.id));
+        const wrap = el("div");
+        const top = el("div");
+        top.appendChild(arrow);
+        top.appendChild(link);
+        top.appendChild(document.createTextNode(" "));
+        top.appendChild(el("span", "muted small", "[" + (other.layer || "") + "]"));
+        wrap.appendChild(top);
+        if (e.note) wrap.appendChild(el("div", "edge-note", e.note));
+        item.appendChild(rel);
+        item.appendChild(wrap);
+        list.appendChild(item);
+      });
+      sec.appendChild(list);
+    }));
+  }
+
+  if (node.sources && node.sources.length) {
+    pane.appendChild(section("来源", sec => {
+      node.sources.forEach(s => {
+        const item = el("div", "source-item");
+        const line = el("div");
+        line.appendChild(document.createTextNode((s.title || "未命名来源") + " "));
+        if (s.url) {
+          const a = el("a", null, "↗ 链接");
+          a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+          line.appendChild(a);
+        }
+        item.appendChild(line);
+        const meta = [s.author, s.year].filter(Boolean).join(", ");
+        if (meta) item.appendChild(el("div", "meta", meta));
+        if (s.supports) item.appendChild(el("div", "meta", "支持：" + s.supports));
+        sec.appendChild(item);
+      });
+    }));
+  }
+
+  if (node.misconceptions && node.misconceptions.length) {
+    pane.appendChild(section("常见误区", sec => {
+      const ul = el("ul");
+      node.misconceptions.forEach(m => ul.appendChild(el("li", null, typeof m === "string" ? m : JSON.stringify(m))));
+      sec.appendChild(ul);
+    }));
+  }
+
+  if (node.evidence && node.evidence.length) {
+    pane.appendChild(section("掌握度证据", sec => {
+      const ul = el("ul");
+      node.evidence.slice().reverse().forEach(ev => {
+        const parts = [ev.date, ev.type, ev.total !== undefined ? "得分 " + ev.total : ""].filter(Boolean).join(" · ");
+        ul.appendChild(el("li", null, parts + (ev.note ? "｜" + ev.note : "")));
+      });
+      sec.appendChild(ul);
+    }));
+  }
+
+  const historySec = renderHistory(node);
+  if (historySec) pane.appendChild(historySec);
+
+  const footBits = [];
+  if (node.next_review) footBits.push("下次复习：" + node.next_review);
+  if (node.tags && node.tags.length) footBits.push("标签：" + node.tags.join("、"));
+  if (footBits.length) {
+    pane.appendChild(section("记录", sec => footBits.forEach(t => sec.appendChild(el("p", "small muted", t)))));
+  }
+
+  const foot = el("footer", "note", "数据来源：data/graph.json + review/（journal.jsonl / answer-log.md / sessions.jsonl / notes/）· 修改后运行 python3 scripts/azn.py export 重新生成本页");
+  pane.appendChild(foot);
+}
+
+function renderOverview() {
+  const wrap = el("div", "detail-empty");
+  wrap.appendChild(el("h2", null, "一棵从日常与随机里长出来的知识树"));
+  wrap.appendChild(el("p", null, "左边选一个节点看详情。这里没有预先灌满的课程表：结构与分支先占位，真正的概念、机制、指标和案例会随着每天的泛知识启发与工作讨论，一点点从对话里长出来。"));
+  const cards = el("div", "domain-cards");
+  domains.forEach(d => {
+    const card = el("div", "domain-card");
+    card.style.borderTopColor = domainColor(d.id);
+    card.appendChild(el("h3", null, d.name + (d.id === "general" ? " · 广度底座" : " · 深度轴")));
+    card.appendChild(el("p", null, d.summary || ""));
+    const kq = d.key_questions || [];
+    if (kq.length) {
+      const ul = el("ul");
+      ul.style.cssText = "margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.8";
+      kq.forEach(q => ul.appendChild(el("li", null, q)));
+      card.appendChild(ul);
+    }
+    const btn = el("button", "chip", "查看这个领域 →");
+    btn.type = "button";
+    btn.style.marginTop = "10px";
+    btn.addEventListener("click", () => selectNode(d.id));
+    card.appendChild(btn);
+    cards.appendChild(card);
+  });
+  wrap.appendChild(cards);
+  wrap.appendChild(el("footer", "note", "下一步：读 articles/今天.md，回应文末的问题，然后让图谱长一个新的节点。"));
+  return wrap;
+}
+
+function renderAll() {
+  renderStats();
+  renderSidebar();
+  renderTree();
+  renderDetail();
+}
+
+document.getElementById("search").addEventListener("input", e => {
+  state.query = e.target.value;
+  renderTree();
+});
+
+renderAll();
+</script>
+</body>
+</html>
