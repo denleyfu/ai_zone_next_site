@@ -14,7 +14,7 @@
 | `med-crm` · 深度轴 2 | 6 | 13 | 3 | 23 |
 | **合计** | **18** | **20** | **3** | **44 节点 / 72 连线** |
 
-[在线交互知识树](https://denleyfu.github.io/ai_zone_next_site/) ｜ [文字版知识树](views/knowledge-tree.md) ｜ [今日启发文章](articles/2026-12-27.md)
+[在线交互知识树](https://denleyfu.github.io/ai_zone_next_site/) ｜ [文字版知识树](views/knowledge-tree.md) ｜ [今日启发文章](articles/2026-12-27.html)
 
 > 本仓库是**公开脱敏版**：保留方法论、提示词、图谱骨架与交互知识树，已移除个人记忆、具体客户/人物与业务经营口径。含完整工作笔记与个人记忆的私有仓库仅本人可见。
 
