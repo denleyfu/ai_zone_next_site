@@ -720,6 +720,7 @@ def cmd_checkin(args: argparse.Namespace) -> None:
         "minutes": args.minutes,
         "note": args.note or "",
     }
+    append_session(entry)
     sessions = load_sessions()
     streak, _ = compute_streak(sessions, parse_day(day))
     label = SESSION_KIND_LABELS.get(args.kind, args.kind)

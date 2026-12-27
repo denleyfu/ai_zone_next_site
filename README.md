@@ -1,20 +1,20 @@
 # ai_zone_next · 持续精进
 
-[![知识树](https://img.shields.io/badge/知识树-在线交互-1d5f5a?style=flat-square)](https://denleyfu.github.io/ai_zone_next_site/) [![图谱规模](https://img.shields.io/badge/图谱-42%20节点%20%2F%2066%20连线-4338ca?style=flat-square)](data/graph.json) [![最近更新](https://img.shields.io/badge/更新-2026--12--25-0891b2?style=flat-square)](articles/)
+[![知识树](https://img.shields.io/badge/知识树-在线交互-1d5f5a?style=flat-square)](https://denleyfu.github.io/ai_zone_next_site/) [![图谱规模](https://img.shields.io/badge/图谱-44%20节点%20%2F%2072%20连线-4338ca?style=flat-square)](data/graph.json) [![最近更新](https://img.shields.io/badge/更新-2026--12--27-0891b2?style=flat-square)](articles/)
 
 > 不追泛知识，只长一棵属于自己的知识树。
 > 用 20% 的时间，拿到一个专业 80% 的对话与协作能力。
 
-## 一眼看懂（2026-12-25）
+## 一眼看懂（2026-12-27）
 
 | 领域 | 分支 | 知识节点 | 种子问题 | 节点合计 |
 | --- | ---: | ---: | ---: | ---: |
-| `general` · 通识底座 / 苗圃 | 6 | 5 | — | 12 |
+| `general` · 通识底座 / 苗圃 | 6 | 7 | — | 13 |
 | `ai-frontend` · 深度轴 1 | 6 | 0 | — | 7 |
 | `med-crm` · 深度轴 2 | 6 | 13 | 3 | 23 |
-| **合计** | **18** | **19** | **3** | **42 节点 / 66 连线** |
+| **合计** | **18** | **20** | **3** | **44 节点 / 72 连线** |
 
-[在线交互知识树](https://denleyfu.github.io/ai_zone_next_site/) ｜ [文字版知识树](views/knowledge-tree.md) ｜ [今日启发文章](articles/2026-12-25.md)
+[在线交互知识树](https://denleyfu.github.io/ai_zone_next_site/) ｜ [文字版知识树](views/knowledge-tree.md) ｜ [今日启发文章](articles/2026-12-27.md)
 
 > 本仓库是**公开脱敏版**：保留方法论、提示词、图谱骨架与交互知识树，已移除个人记忆、具体客户/人物与业务经营口径。含完整工作笔记与个人记忆的私有仓库仅本人可见。
 

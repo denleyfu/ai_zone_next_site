@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "ai_zone_next",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "nodes": [
     {
       "id": "general",
@@ -479,7 +479,7 @@
       "layer": "core",
       "summary": "把过程指标（好友数、会话量、活跃）与结果指标（复诊率、到院转化、失访召回、患者保留）分开看；终极目标不是数患者，而是倒推：先看医院/科室/医生实际得到了什么（收入、效率、口碑、留存），再回推 CRM 在其中贡献了哪一段、值多少钱。",
       "status": "active",
-      "mastery": 1,
+      "mastery": 2,
       "aliases": [],
       "tags": [
         "80-20-map",
@@ -520,26 +520,40 @@
           "total": 0.875,
           "passed": true,
           "note": "三题批改：机制1(自行拆出好友院外新增vs存量私域、沟通质量、门诊增量与自然波动的区分，并给出到院归因链)；迁移1(按科室上线的朴素双重差分，含基线差异与差值变化方向判据)；边界0.5(否定货币ROI前提并自建无量纲加权运营指数，但未点信任/隐私约束且系数与量纲未自洽)。边界要点：收入口径不可得、归因口径需分层、自然转化率难剥离、宜选可核对的业务量指标。"
+        },
+        {
+          "date": "2026-12-26",
+          "type": "session",
+          "scores": {
+            "mechanism": 1.0,
+            "transfer": 1.0,
+            "boundary": 0.5
+          },
+          "total": 0.875,
+          "passed": true,
+          "note": "边界复习 1/1/0.5：把结果指标锚到可核验的到院/手术完成，CRM 只识别完成、不接管线下流程；按术式/级别定义归属口径。边界不足：只挡住虚构到院，未识别归因争夺/搭便车，且激励沿整条链传导，不能把责任全归单一环节。"
         }
       ],
       "created": "2026-12-24",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "en": "Value Metrics for Patient Operations",
       "layer_rationale": "core：对院方和内部都要回答'这有什么用'；产品当前最缺这一层——暂时只能拿好友数当指标（现状），误导风险大。与 med.crm.funnel 强连接。",
       "why": "不懂它，汇报只能用好友数、会话量，价值无法被院内决策者核对，项目停在'挺好但说不清'；懂了，才能从医院价值倒推 CRM 的定价与续费理由。",
       "misconceptions": [
         "好友数多说明运营做得好——好友数是库存不是产出；当前用它只是'暂时没有别的指标可用'",
         "没有随机对照就什么都不能说——科室前后对比+未接入对照（双重差分）能给出可讨论的证据，只要口径写清",
-        "把门诊/住院收入直接算成 CRM 贡献——未扣自然转化，且收入数据本就不在 SaaS 库内"
+        "把门诊/住院收入直接算成 CRM 贡献——未扣自然转化，且收入数据本就不在 SaaS 库内",
+        "「考核落到真实到院就不会被刷」——只挡住虚构到院，挡不住自然到院患者被抢记归因；需前置时间窗",
+        "「激励责任全在办理入院的医生」——一旦挂钩考核，激励会沿整条链传导"
       ],
       "key_questions": [
         "医院实际得到了什么（收入/效率/口碑/留存），怎么算？",
         "从这个价值回推，哪一段能归因到 CRM？",
         "哪些指标一旦被考核就会被刷？"
       ],
-      "review_step": 1,
-      "last_reviewed": "2026-12-25",
-      "next_review": "2026-12-26"
+      "review_step": 2,
+      "last_reviewed": "2026-12-26",
+      "next_review": "2026-12-29"
     },
     {
       "id": "med.crm.trust-boundary",
@@ -549,7 +563,7 @@
       "layer": "core",
       "summary": "同一句复诊提醒，谁署名、在哪个时点发、发多密，决定它被当作'提醒'还是'营销'。合规只是最低线（医院对此敏感，实施中通常只轻提），信任是更紧的实际约束。",
       "status": "active",
-      "mastery": 0,
+      "mastery": 1,
       "aliases": [],
       "tags": [
         "80-20-map",
@@ -564,9 +578,22 @@
           "supports": "医疗健康信息与不满十四周岁未成年人信息属敏感个人信息（第二十八条），处理需单独同意（第二十九条）、不满十四周岁需监护人同意（第三十一条）——构成触达的法定下限"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "date": "2026-12-27",
+          "type": "session",
+          "scores": {
+            "mechanism": 1.0,
+            "transfer": 1.0,
+            "boundary": 0.5
+          },
+          "total": 0.875,
+          "passed": true,
+          "note": "机制1/迁移1/边界0.5：从「合规了能不能发」推进到发送身份须落在既有诊疗关系、时点与内容须有指南或医嘱依据、出院变更须告知、称呼须合礼节；儿童场景沟通对象为照护者而非患儿。边界不足：渠道级一刀切的执行成本已论证，但未刻画误伤高价值临床提醒与后果不对称。"
+        }
+      ],
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-27",
       "en": "Outreach Boundaries & Patient Trust",
       "layer_rationale": "core：患者容忍度比合规线更紧，是医生最在意的'会不会被患者烦'；踩一次骚扰医生会直接关掉企微。现状：产品在实施层面做得相对较好（有规范话术与触达约定），但不是系统层硬约束。",
       "why": "不懂它，会以为'合规了就能发'，结果触达越多医生越不敢用，最后一刀切停掉。",
@@ -578,7 +605,10 @@
         "一周几条会从'提醒'变'骚扰'？",
         "署名用医生本人还是医院，患者反应差在哪？",
         "被拉黑/静默的比例能测吗？用什么代理指标？"
-      ]
+      ],
+      "review_step": 1,
+      "last_reviewed": "2026-12-27",
+      "next_review": "2026-12-28"
     },
     {
       "id": "med.crm.journey",
@@ -1237,6 +1267,132 @@
         "我方的好意被读成另一种意思时，对方默认的前提是什么？",
         "两人在哪些事项上意见一致，才足以给孩子'确定'？"
       ]
+    },
+    {
+      "id": "q.20261226.1",
+      "name": "设计不完备、隐含契约与 bug 转正",
+      "type": "concept",
+      "domain": "general",
+      "layer": "periphery",
+      "summary": "用户从长期系统开发经验提炼：设计只能覆盖标准场景与可预见的非标场景，真实业务里的非标场景远多于此，能容纳这些场景恰恰是系统价值所在。两个真实案例：① 入库单/退货单未限制数值必须为正（约束空白），业务用负数做冲红，把'未规定'填成了正式语义；② 某业务系统的「规则组」本应只允许指定科室员工使用，未设科室时预期不显示，但 bug 导致全部显示，现场据此做了分组展示，修 bug 时决定保留、bug 转正为正式功能。两者机制不同：前者是约束空白被业务填充，对应 Postel 鲁棒性原则（RFC 793 §2.10, 1981，'发送保守、接收宽容'）；后者是实现与预期相反却被依赖，对应 Hyrum 定律（Winters/Manshreck/Wright 编《Software Engineering at Google》第 1 章, 2020：只要有足够多用户，系统一切可观察行为都会被某些人依赖，文档承诺只是其中一小块）。补充的可转正判据：需同时满足「有真实业务复用 / 能写出明确触发条件（如科室集合为空⇒视为不限科室、数量<0⇒冲红须关联原单）/ 副作用可界定（账、权限、报表不被悄悄带坏）」，三条缺一则应修或隔离，而非固化成技术债。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [
+        "负数冲红",
+        "规则组空科室",
+        "Hyrum 定律",
+        "鲁棒性原则",
+        "转正判据"
+      ],
+      "tags": [
+        "系统设计",
+        "隐含契约",
+        "bug转正",
+        "对话生长"
+      ],
+      "sources": [
+        {
+          "title": "RFC 793: Transmission Control Protocol, Section 2.10 Robustness Principle",
+          "author": "Jon Postel (ed.)",
+          "year": 1981,
+          "url": "https://www.rfc-editor.org/rfc/rfc793.txt",
+          "supports": "'be conservative in what you do, be liberal in what you accept from others'：接收端宽容为约束空白被业务填上语义提供经典参照"
+        },
+        {
+          "title": "Software Engineering at Google: Lessons Learned from Programming Over Time, Chapter 1: What Is Software Engineering?",
+          "author": "Titus Winters, Tom Manshreck & Hyrum Wright (eds.)",
+          "year": 2020,
+          "url": "https://abseil.io/resources/swe-book/html/ch01.html",
+          "supports": "Hyrum 定律原文、哈希表遍历顺序案例、'能跑'与'可维护'的区别；对应规则组 bug 被实施依赖后修 bug 等于改隐性契约。官方免费 HTML 全书入口 https://abseil.io/resources/swe-book"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-26",
+          "type": "dialogue",
+          "note": "用户主动分享入库单/退货单负数冲红、规则组空科室显示 bug 转正两个亲身案例，并总结'设计出来的和实际使用时一定会有很多差异，能处理非标场景才反映系统最大价值，很多设计不完备反而让系统更有生命力'"
+        }
+      ],
+      "created": "2026-12-26",
+      "updated": "2026-12-26",
+      "en": "Design Incompleteness, Implicit Contracts & Bug Promotion",
+      "layer_rationale": "通识底座 periphery（L1 认知），由用户真实系统开发对话长出，不纳入 20/80 考核；同时连到 fe.arch 与 med.crm.segmentation，若反复出现再考虑成长为'工程系统'新深度轴。",
+      "why": "它把'设计 vs 实际使用'的落差从零散经验变成可判定的规则：不完备提供可被填充的余量，但余量要变成生命力，需要一次显式'转正'（命名、设边界、写进契约与测试）。并把这一工程现象与 Hyrum 定律、Postel 原则两条经核实的经典锚点连起来。",
+      "misconceptions": [
+        "'所有设计不完备都是好事'——只有能同时满足复用、明确触发条件、副作用可界定三条才可转正，否则是隐患或技术债",
+        "'负数冲红和规则组 bug 是同一类问题'——前者是约束空白被填成语义，后者是错误实现被依赖成隐性契约，修法与风险不同",
+        "'修 bug 只是技术动作'——一旦客户已依赖可观察行为，修 bug 等于改业务契约，必须按兼容性变更处理"
+      ],
+      "key_questions": [
+        "一个被业务依赖的意外行为，怎么判断该转正成功能还是该修掉？",
+        "规则组'空科室=全部可见'和入库单'负值=冲红'，明确触发条件后还需要补哪些配套规则？",
+        "《Software Engineering at Google》第 1 章的 Hyrum 定律，还能解释哪些客户现场'修 bug 反而改坏了业务'的情形？"
+      ]
+    },
+    {
+      "id": "q.20261226.2",
+      "name": "罗马混凝土的自愈合 / 热拌",
+      "type": "mechanism",
+      "domain": "general",
+      "layer": "periphery",
+      "summary": "古罗马砂浆断口里几毫米大的亮白色小点，长期被当成搅拌不均的杂质。Seymour 等（2023）分析意大利 Privernum 城墙砂浆后提出：罗马人有时不先把石灰泡成糊，而是把生石灰直接与火山灰、水拌在一起（热拌），遇水放热、局部烫点估算可超过 200℃，部分白块来不及完全化开，留下疏松的石灰块。裂缝出现后雨水渗入，溶出钙质，遇到空气和未反应完的火山灰细粒又结出白色硬物把缝填死——材料自己补裂缝（自愈合）；实验中约 0.5 毫米宽的人造裂缝，带石灰块的样品漏水逐渐停止，对照样品则持续漏水。争议与边界：维特鲁威记载的是先泡石灰再拌，与热拌不符，故是否全帝国通用仍有讨论；2025 年庞贝第九区未完工工地发现了生石灰与火山灰预先干拌的原料堆，为该做法提供直接考古证据，但由单处工地推广到整个帝国仍属推断。另有一条不同的耐久机制：Jackson 等（2017）发现海港混凝土在海水长期作用下持续生成新矿物填实孔隙，与热拌自愈不是一回事。",
+      "status": "active",
+      "mastery": 0,
+      "aliases": [
+        "石灰块",
+        "热拌生石灰",
+        "被当成杂质的补丁"
+      ],
+      "tags": [
+        "材料科学",
+        "自愈合",
+        "罗马史"
+      ],
+      "sources": [
+        {
+          "title": "Hot mixing: Mechanistic insights into the durability of ancient Roman concrete",
+          "author": "Linda M. Seymour, Janille Maragh, Paolo Sabatini, Michel Di Tommaso, James C. Weaver & Admir Masic",
+          "year": 2023,
+          "url": "https://doi.org/10.1126/sciadv.add1602",
+          "supports": "Privernum 城墙砂浆中的石灰块、热拌生石灰放热、裂缝渗水补缝机制及约 0.5 毫米裂缝对照实验"
+        },
+        {
+          "title": "An unfinished Pompeian construction site reveals ancient Roman building technology",
+          "author": "Ellie Vaserman, James C. Weaver, Claire Hayhow, Kristin Bergmann, Celestino Grifa, Roberto Scalesse, Valeria Amoretti, Antonino Russo, Gennaro Iovino, Gabriel Zuchtriegel & Admir Masic",
+          "year": 2025,
+          "url": "https://doi.org/10.1038/s41467-025-66634-7",
+          "supports": "庞贝未完工工地生石灰与火山灰预先干拌的原料堆、与墙体成分相符，并指出与维特鲁威记载的差异"
+        },
+        {
+          "title": "Phillipsite and Al-tobermorite mineral cements produced through low-temperature water-rock reactions in Roman marine concrete",
+          "author": "Marie D. Jackson, Sean R. Mulcahy, Heng Chen, Yao Li, Qinfei Li, Piergiulio Cappelletti & Hans-Rudolf Wenk",
+          "year": 2017,
+          "url": "https://doi.org/10.2138/am-2017-5993CCBY",
+          "supports": "海港混凝土靠长期水岩反应持续生成矿物胶结、填实孔隙，是不同于热拌自愈的另一条耐久机制"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-26",
+          "type": "reading",
+          "note": "每日启发 2026-12-26《被当成杂质的白点，让罗马混凝土自己补裂缝》；正文 1254 汉字，术语 3 个均先白话后命名"
+        }
+      ],
+      "created": "2026-12-26",
+      "updated": "2026-12-26",
+      "en": "Self-Healing Roman Concrete & Hot Mixing",
+      "layer_rationale": "通识底座 periphery（L1 认知），来自 2026-12-26 每日泛知识文章；与历史、材料科学相连，并与当日对话中的'设计不完备'构成跨域类比。",
+      "why": "它提供了一个可直接感知的跨域同构：被判为'杂质/不完美'的痕迹，可能是尚未被命名的功能；同时给出边界——材料靠化学自动补缝，系统必须由人显式转正为规则与测试。",
+      "misconceptions": [
+        "'白色小块是罗马人搅拌不匀的劣质痕迹'——它可能是热拌留下的活性修补料仓库",
+        "'海港混凝土越泡越结实和墙里自愈是同一机制'——前者靠海水长期水岩反应生成新矿物，后者靠石灰块遇水溶出钙补缝",
+        "'自愈等于永不损坏'——石灰是墙里的一次性存货，补完或缝太宽就不再起作用"
+      ],
+      "key_questions": [
+        "为什么有些看着做工粗糙的老物件，反而比精细的工业品更经用？",
+        "一样东西能自己补小伤，那多大的伤就补不回来了？这个界限该拿什么来量？",
+        "泡在海里的罗马港口为什么不是越泡越烂，反而慢慢变硬？"
+      ]
     }
   ],
   "edges": [
@@ -1597,6 +1753,40 @@
       "to": "q.20261225.2",
       "type": "relates",
       "note": "同构：同一份事实、默认前提不同→解释不同→结论与动作不同（裙子=默认光源，生活分歧=默认前提）。边界：颜色之争可各执一词且无独立可查的真实光源裁决，而人际分歧的终点可对齐、可对话协商，不能把'各有道理'直接当成结论"
+    },
+    {
+      "from": "gen.techsys",
+      "to": "q.20261226.1",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261226.1",
+      "to": "fe.arch",
+      "type": "relates",
+      "note": "前端/工程架构中的约束设计、实现缺陷与兼容性变更：未规定死的约束可能成为业务语义，修 bug 前须先查是否有调用方或现场已依赖"
+    },
+    {
+      "from": "q.20261226.1",
+      "to": "med.crm.segmentation",
+      "type": "relates",
+      "note": "某业务系统标签规则组'未设科室却全部显示'的 bug 被现场用来做分组展示并转正；边界在于：转正的是展示层分组，不是把自动变化塞进平面标签字段"
+    },
+    {
+      "from": "gen.nature",
+      "to": "q.20261226.2",
+      "type": "contains"
+    },
+    {
+      "from": "q.20261226.2",
+      "to": "gen.history",
+      "type": "relates",
+      "note": "庞贝未完工工地的原料堆与维特鲁威记载的差异，把材料机制放回罗马建筑史与考古证据链里核对"
+    },
+    {
+      "from": "q.20261226.1",
+      "to": "q.20261226.2",
+      "type": "analogy",
+      "note": "相似点：被判为'杂质/不完美'的痕迹，可能是尚未被命名的功能——石灰块是墙里的修补料仓库，负数与空科室缺陷是业务填出来的新语义。不可迁移差异：混凝土靠化学自动补缝、无需命名即可生效；系统必须由人显式转正为触发条件、规则与测试，否则只是随时会被修复或引发事故的隐患"
     }
   ]
 }

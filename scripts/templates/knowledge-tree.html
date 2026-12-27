@@ -228,14 +228,47 @@
   .history-body { color: var(--muted); margin-top: 3px; }
   .history-item a { color: var(--accent); font-size: 11.5px; display: inline-block; margin-top: 5px; }
   .history-item a:hover { text-decoration: underline; }
+  .history-item .linklike {
+    background: none; border: 0; padding: 0; margin-top: 5px; cursor: pointer;
+    color: var(--accent); font-size: 11.5px; font-family: inherit; display: inline-block;
+  }
+  .history-item .linklike:hover { text-decoration: underline; }
+  .history-path { color: var(--muted); font-size: 11px; margin-top: 3px; word-break: break-all; }
   .history-kv { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
   .history-item details { margin-top: 6px; }
   .history-item summary { color: var(--accent); cursor: pointer; font-size: 11.5px; }
   .history-full {
-    white-space: pre-wrap; font-size: 12px; color: var(--ink); line-height: 1.7;
-    margin-top: 7px; padding: 10px 12px; max-height: 360px; overflow: auto;
+    font-size: 12px; color: var(--ink); line-height: 1.7;
+    margin-top: 7px; padding: 10px 12px; max-height: 420px; overflow: auto;
     background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px;
   }
+  .history-full.history-raw { white-space: pre-wrap; }
+  .history-full h1 { font-size: 14px; margin: 0 0 6px; line-height: 1.45; }
+  .history-full h2 { font-size: 13px; margin: 10px 0 4px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+  .history-full h3, .history-full h4 { font-size: 12.5px; margin: 8px 0 3px; }
+  .history-full p { margin: 4px 0; }
+  .history-full ul, .history-full ol { margin: 4px 0; padding-left: 20px; }
+  .history-full li { margin: 2px 0; }
+  .history-full blockquote {
+    margin: 6px 0; padding: 5px 9px; border-left: 3px solid var(--accent);
+    background: var(--panel); color: var(--muted); border-radius: 0 5px 5px 0;
+  }
+  .history-full code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; background: var(--panel); padding: 1px 4px; border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+  .history-full pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px 10px; overflow-x: auto; margin: 6px 0;
+  }
+  .history-full pre code { background: none; border: 0; padding: 0; }
+  .history-full table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 11.5px; }
+  .history-full th, .history-full td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; }
+  .history-full th { background: var(--panel); font-weight: 650; }
+  .history-full a { color: var(--accent); font-size: inherit; margin: 0; }
+  .history-full hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+  .history-full .md-toggle { margin-top: 6px; }
   .taglist { display: flex; flex-wrap: wrap; gap: 5px; }
   .taglist span { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
   .muted { color: var(--muted); }
@@ -353,6 +386,102 @@ function el(tag, cls, text) {
   if (cls) node.className = cls;
   if (text !== undefined && text !== null) node.textContent = text;
   return node;
+}
+function inlineMd(text, parent) {
+  const re = /(`[^`]+`)|(\*\*[^*\n]+\*\*)|(\*[^*\n]+\*)|(https?:\/\/[^\s<>"'）】]+)/g;
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const tok = m[0];
+    if (tok[0] === "`") parent.appendChild(el("code", null, tok.slice(1, -1)));
+    else if (tok.startsWith("**")) parent.appendChild(el("strong", null, tok.slice(2, -2)));
+    else if (tok.startsWith("*")) parent.appendChild(el("em", null, tok.slice(1, -1)));
+    else {
+      const clean = tok.replace(/[.,;:，。；：)）】]+$/, "");
+      const a = el("a", null, clean);
+      a.href = clean; a.target = "_blank"; a.rel = "noopener noreferrer";
+      parent.appendChild(a);
+      if (clean.length < tok.length) parent.appendChild(document.createTextNode(tok.slice(clean.length)));
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+}
+function renderMarkdown(src) {
+  const root = el("div", "md-content");
+  const lines = String(src || "").replace(/\r\n?/g, "\n").split("\n");
+  const isSep = s => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(s);
+  const cells = s => s.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    if (/^\s*```/.test(line)) {
+      const buf = []; i++;
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) buf.push(lines[i++]);
+      if (i < lines.length) i++;
+      const pre = el("pre"); pre.appendChild(el("code", null, buf.join("\n")));
+      root.appendChild(pre); continue;
+    }
+    const h = line.match(/^\s*(#{1,6})\s+(.*)$/);
+    if (h) {
+      const node = el("h" + Math.min(4, Math.max(1, h[1].length)), null);
+      inlineMd(h[2], node); root.appendChild(node); i++; continue;
+    }
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { root.appendChild(el("hr")); i++; continue; }
+    if (line.includes("|") && i + 1 < lines.length && isSep(lines[i + 1])) {
+      const head = cells(line); i += 2;
+      const table = el("table"), thead = el("thead"), trh = el("tr");
+      head.forEach(c => { const th = el("th", null); inlineMd(c, th); trh.appendChild(th); });
+      thead.appendChild(trh); table.appendChild(thead);
+      const tbody = el("tbody");
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+        const tr = el("tr");
+        cells(lines[i]).forEach(c => { const td = el("td", null); inlineMd(c, td); tr.appendChild(td); });
+        tbody.appendChild(tr); i++;
+      }
+      table.appendChild(tbody); root.appendChild(table); continue;
+    }
+    if (/^\s*>\s?/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+      const bq = el("blockquote");
+      renderMarkdownInto(buf.join("\n"), bq);
+      root.appendChild(bq); continue;
+    }
+    if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+      const stack = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+        if (!m) break;
+        const indent = m[1].length, ordered = /\d+\./.test(m[2]);
+        while (stack.length && stack[stack.length - 1].indent > indent) stack.pop();
+        if (!stack.length || stack[stack.length - 1].indent < indent || stack[stack.length - 1].ordered !== ordered) {
+          const list = el(ordered ? "ol" : "ul");
+          if (stack.length && stack[stack.length - 1].lastLi) stack[stack.length - 1].lastLi.appendChild(list);
+          else root.appendChild(list);
+          stack.push({ indent, ordered, list, lastLi: null });
+        }
+        const li = el("li");
+        inlineMd(m[3], li);
+        stack[stack.length - 1].list.appendChild(li);
+        stack[stack.length - 1].lastLi = li;
+        i++;
+      }
+      continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^\s*#{1,6}\s/.test(lines[i]) && !/^\s*```/.test(lines[i]) && !/^\s*>\s?/.test(lines[i]) && !/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) && !(lines[i].includes("|") && i + 1 < lines.length && isSep(lines[i + 1]))) {
+      buf.push(lines[i]); i++;
+    }
+    const p = el("p");
+    buf.forEach((s, idx) => { if (idx) p.appendChild(el("br")); inlineMd(s, p); });
+    root.appendChild(p);
+  }
+  return root;
+}
+function renderMarkdownInto(src, target) {
+  Array.from(renderMarkdown(src).childNodes).forEach(n => target.appendChild(n));
 }
 function sortedChildren(id) {
   return (childrenOf.get(id) || []).slice().sort((a, b) => {
@@ -591,17 +720,44 @@ function renderHistory(node) {
         item.appendChild(el("div", "history-title", [j.date, j.title || "思考与讨论"].filter(Boolean).join(" · ")));
         if (j.summary) item.appendChild(el("div", "history-body", j.summary));
         if (j.scores) item.appendChild(el("div", "history-kv", "三题：" + j.scores));
+        let fullDetails = null;
         if (j.body) {
           const d = el("details");
           d.appendChild(el("summary", null, "展开完整思考与批改记录"));
-          d.appendChild(el("div", "history-full", j.body));
+          const rendered = el("div", "history-full");
+          rendered.appendChild(renderMarkdown(j.body));
+          const raw = el("div", "history-full history-raw", j.body);
+          raw.style.display = "none";
+          const toggle = el("button", "linklike md-toggle", "查看原始 Markdown");
+          toggle.type = "button";
+          toggle.addEventListener("click", () => {
+            const showRaw = raw.style.display === "none";
+            raw.style.display = showRaw ? "" : "none";
+            rendered.style.display = showRaw ? "none" : "";
+            toggle.textContent = showRaw ? "查看渲染效果" : "查看原始 Markdown";
+          });
+          d.appendChild(rendered);
+          d.appendChild(raw);
+          d.appendChild(toggle);
           item.appendChild(d);
+          fullDetails = d;
         }
         if (j.body_path) {
-          const href = "../" + String(j.body_path).replace(/^\/+/, "");
-          const a = el("a", null, "↗ 打开记录文件（" + j.body_path + "）");
-          a.href = href;
-          item.appendChild(a);
+          if (fullDetails) {
+            const btn = el("button", "linklike", "↗ 打开完整记录（内联全文）");
+            btn.type = "button";
+            btn.addEventListener("click", () => {
+              fullDetails.open = true;
+              fullDetails.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+            item.appendChild(btn);
+            item.appendChild(el("div", "history-path", "记录文件：" + j.body_path + "（预览面板不支持跳转至其他文件，可在本地编辑器按此路径打开）"));
+          } else {
+            const href = "../" + String(j.body_path).replace(/^\/+/, "");
+            const a = el("a", null, "↗ 打开记录文件（" + j.body_path + "）");
+            a.href = href;
+            item.appendChild(a);
+          }
         }
         box.appendChild(item);
       });

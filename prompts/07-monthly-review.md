@@ -8,7 +8,7 @@
 
 - 工作区：`/Users/denleyfu/data/work/workspace4ai/ai_zone_next`
 - 必跑：`python3 scripts/azn.py monthly`（近 30 天数据包）
-- 参考：本月 `review/weekly-*.md`、`docs/01-方法论.md` §1.5（晋升）、§7.4（复盘）
+- 参考：本月 `review/weekly-*.md`、`review/frags.md`、`docs/01-方法论.md` §1.5（晋升）、§7.4（复盘）、`docs/05-图谱准入红线.md` §5–§7
 
 ## 输出一份月复盘（AI 生成，≤700 字）
 
@@ -23,6 +23,7 @@
 | 深边 | prerequisite / contrasts / causes 各几条 | 深边为 0 → 图谱还是树 |
 | 休眠 / 孤立 / 种子积压 | a / b / c | 各列 1–2 个名字 |
 | 通识底座 | 累计 n，本月新增 m | 不参与考核，只看是否持续有输入 |
+| 散点台账 | 活跃 n 条，本月新增 m，待复审 k | 上限 20 条；90 天无增量压成 1 行归档 |
 
 ### B. 诊断（最多 3 条，按严重度排）
 
@@ -35,8 +36,9 @@
 - 调层：某节点 core↔support↔periphery（写 `layer_rationale`）
 - 补边：给某节点补 1 条 prerequisite / contrasts（深边优先）
 - 清积压：inbox 里挑 1 个升级成节点，其余标注"暂缓/归档"
-- 休眠处理：30 天未动的节点 → 降为 periphery 或 `status: archived`
-- 升轴：`general` 里某主题反复出现 ≥3 次 → 按 §1.5 写晋升补丁（一次只升 1 个）
+- 休眠处理：30 天未动的节点 → 降为 periphery 或 `status: archived`（新节点 30 天无 `evidence`、连续 2 次复习失败同理）；**本月至少做 1 次「减 / 合 / 降」**
+- 台账去重与双向校准：90 天无增量条目压 1 行移入 `review/frags-archive.md`；假阳性抽 3 个新节点问「删掉它会不会让某次真实对话/决策变差」；假阴性扫 `frags.md`、当月 `articles/` 与工作产出中被引用 ≥2 次却无节点的术语，触发复审
+- 升轴：`general` 里某主题反复出现 ≥3 次且满足 §1.5 信号 ≥2/3 → 按 §1.5 写晋升补丁（一次只升 1 个）
 
 每条调整给出**具体补丁草案**（JSON 片段或命令），经用户确认后写入 `patches/` 并 `azn.py import`；导入后 `azn.py export`。
 

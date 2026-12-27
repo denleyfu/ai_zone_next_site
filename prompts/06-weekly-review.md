@@ -8,7 +8,7 @@
 
 - 工作区：`/Users/denleyfu/data/work/workspace4ai/ai_zone_next`
 - 必跑：`python3 scripts/azn.py weekly`（近 7 天数据包）
-- 参考：上周的 `review/weekly-*.md`（若有，用于对比"下周主轴"是否兑现）
+- 参考：上周的 `review/weekly-*.md`（若有，用于对比"下周主轴"是否兑现）；`review/frags.md`（散点台账）
 
 ## 输出一张周复盘卡（AI 生成，≤400 字）
 
@@ -32,4 +32,5 @@
 - 把本卡存到 `review/weekly-YYYY-MM-DD.md`（日期取当周周日）。
 - 若用户五问里提到新问题 → 直接 `python3 scripts/azn.py seed "…" --domain <轴>` 记下，不急着建节点。
 - 若五问里出现"不想做/没兴趣" → 记入下周关注点，不批评、不追加任务；连续两周同因 → 月复盘时考虑调层或换轴。
+- 核对 `review/frags.md`：与本周日志对照命中记录（同日多轮只计 1、AI 单方生成不计）；达线条目按 `docs/05-图谱准入红线.md` §1/§4 复审，超龄条目强制「入图谱 / 合并 / 放弃」三选一，不过线须写「放行证据 + 复审日期（≤30 天）」。
 - 最后一行只留：**下周主轴：<节点名> [id] · 下一次动作：<星期几> 12:30**。

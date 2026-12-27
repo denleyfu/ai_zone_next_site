@@ -1,6 +1,6 @@
 # 知识图谱视图（自动生成）
 
-> 生成日期：2026-12-25 · 共 42 个节点 / 66 条边
+> 生成日期：2026-12-27 · 共 44 个节点 / 72 条边
 
 ```mermaid
 flowchart LR
@@ -27,8 +27,8 @@ flowchart LR
   n20[["合规、数据安全与伦理"]]
   n21["默会知识<br/>L0/1"]
   n22["医生采纳与最小可用场景<br/>L0/3"]
-  n23["患者运营价值度量<br/>L1/3"]
-  n24["触达边界与医患信任<br/>L0/3"]
+  n23["患者运营价值度量<br/>L2/3"]
+  n24["触达边界与医患信任<br/>L1/3"]
   n25["患者旅程与复诊时点<br/>L0/2"]
   n26["慢病与术后随访闭环<br/>L0/2"]
   n27["服务对象是家长（儿童患者场景）<br/>L0/2"]
@@ -46,6 +46,8 @@ flowchart LR
   n39["归因证据等级与运营效率指数的系数怎么标定？"]
   n40["色彩恒常性 / 光照先验<br/>L0/1"]
   n41["同一件事、两种解释：终点一致、线路不同<br/>L0/1"]
+  n42["设计不完备、隐含契约与 bug 转正<br/>L0/1"]
+  n43["罗马混凝土的自愈合 / 热拌<br/>L0/1"]
   n0 --> n1
   n0 --> n2
   n0 --> n3
@@ -112,12 +114,18 @@ flowchart LR
   n40 -.->|related| n5
   n3 --> n41
   n41 -.->|related| n40
+  n6 --> n42
+  n42 -.->|related| n11
+  n42 -.->|related| n30
+  n1 --> n43
+  n43 -.->|related| n2
+  n42 -->|analogy| n43
   classDef core fill:#fee2e2,stroke:#dc2626
   class n22,n23,n24 core
   classDef support fill:#fef3c7,stroke:#d97706
   class n25,n26,n27,n28,n29,n30,n31,n32,n33,n34 support
   classDef periphery fill:#e0f2fe,stroke:#0284c7
-  class n21,n37,n38,n40,n41 periphery
+  class n21,n37,n38,n40,n41,n42,n43 periphery
   classDef inbox fill:#f3e8ff,stroke:#7c3aed,stroke-dasharray:4 3
   class n35,n36,n39 inbox
 ```
